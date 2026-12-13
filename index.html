@@ -37,10 +37,12 @@
     }
 
     * { box-sizing: border-box; }
+
+    /* Natural root vertical scrolling + clip horizontal overflow without creating nested scroll boxes */
     html {
       -webkit-text-size-adjust: 100%;
-      overflow-x: hidden;
-      max-width: 100%;
+      overflow-x: clip;
+      overflow-y: visible;
     }
     body {
       margin: 0;
@@ -49,9 +51,8 @@
       color: var(--ink);
       line-height: 1.65;
       min-height: 100dvh;
-      overflow-x: hidden;
-      max-width: 100%;
-      overscroll-behavior-y: none;
+      overflow-x: clip;
+      overflow-y: visible;
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
     button, label, select, input {
@@ -63,8 +64,6 @@
       display: flex;
       min-height: 100dvh;
       width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
     }
 
     /* Sidebar Navigation */
@@ -78,7 +77,7 @@
       overflow-y: auto;
       padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
       z-index: 120;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, visibility 0.25s ease;
     }
     .brand {
       padding-bottom: 0.85rem;
@@ -184,12 +183,18 @@
 
     .sidebar-backdrop {
       display: none;
+      visibility: hidden;
+      pointer-events: none;
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.55);
       z-index: 110;
     }
-    .sidebar-backdrop.open { display: block; }
+    .sidebar-backdrop.open {
+      display: block;
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .mobile-header {
       display: none;
@@ -219,6 +224,7 @@
       margin-left: var(--sidebar-w);
       flex: 1;
       min-width: 0;
+      overflow-x: clip;
       padding: 1.8rem 2.2rem 3.5rem;
       max-width: 1120px;
     }
@@ -266,7 +272,7 @@
     }
     .offline-steps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 0.85rem;
     }
     .offline-device-box {
@@ -274,21 +280,18 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 0.9rem 1rem;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
     }
     .offline-device-box h4 {
-      margin: 0 0 0.4rem;
-      font-size: 0.95rem;
+      margin: 0 0 0.45rem;
+      font-size: 0.94rem;
       color: #0f172a;
       display: flex;
       align-items: center;
       gap: 0.4rem;
     }
-    .offline-device-box ol {
-      margin: 0;
-      padding-left: 1.2rem;
-    }
-    .offline-device-box li { margin-bottom: 0.3rem; }
+    .offline-device-box ol { margin: 0; padding-left: 1.2rem; }
+    .offline-device-box li { margin-bottom: 0.35rem; }
 
     .overview-grid {
       display: grid;
@@ -440,6 +443,7 @@
     .lab-badge { font-size: 0.7rem; background: #0f172a; color: #38bdf8; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 700; text-transform: uppercase; }
     .lab-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.15rem; align-items: start; }
 
+    /* Strict touch-action: none ONLY on interactive drawing/drag canvases */
     canvas.interactive-canvas {
       width: 100%;
       max-width: 100%;
@@ -549,15 +553,25 @@
     .bear-dist-row input { width: 82px; padding: 0.3rem 0.45rem; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 700; }
     .bear-dist-row select { padding: 0.3rem 0.35rem; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 600; background: #fff; }
 
-    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9998; }
+    /* Non-blocking overlays: completely hidden & non-interactive when inactive */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: none;
+      visibility: hidden;
+      z-index: 9998;
+    }
     #celebration-toast {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
       background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #ffffff;
       padding: 1.2rem 2rem; border-radius: 20px; border: 3px solid #facc15;
       box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35); font-size: 1.35rem; font-weight: 800;
-      text-align: center; z-index: 9999; pointer-events: none; opacity: 0; display: none;
+      text-align: center; z-index: 9999; pointer-events: none; opacity: 0; display: none; visibility: hidden;
     }
-    #celebration-toast.show { display: block; animation: popCelebrate 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    #celebration-toast.show { display: block; visibility: visible; animation: popCelebrate 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     .cel-emoji { display: block; font-size: 2.8rem; margin-bottom: 0.25rem; animation: bounceSpin 0.65s ease infinite alternate; }
     @keyframes popCelebrate {
       0% { opacity: 0; transform: translate(-50%, -45%) scale(0.4); }
@@ -569,8 +583,8 @@
     @keyframes bounceSpin { from { transform: translateY(0) rotate(-6deg) scale(1); } to { transform: translateY(-8px) rotate(6deg) scale(1.12); } }
 
     @media (max-width: 960px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
+      .sidebar { transform: translateX(-100%); visibility: hidden; pointer-events: none; }
+      .sidebar.open { transform: translateX(0); visibility: visible; pointer-events: auto; }
       .mobile-header { display: flex; }
       .main-content { margin-left: 0; padding: 1rem 0.9rem 3rem; }
       .lesson-section { padding: 1.15rem; }
@@ -635,12 +649,12 @@
 
   <main class="main-content">
 
-    <!-- ==================== PAGE 0: OVERVIEW + OFFLINE INSTRUCTIONS + CHECKLIST ==================== -->
+    <!-- ==================== PAGE 0: OVERVIEW + ALL-DEVICE OFFLINE INSTRUCTIONS + CHECKLIST ==================== -->
     <div class="page-view active-page" id="page-overview">
       <div class="hero-banner">
         <h2>Grade 10 Trigonometry &amp; Geometry Studio</h2>
         <p>
-          Master right-angled triangles, compound shapes, angles of elevation &amp; depression, and three-figure bearings—right on your phone, tablet, or computer, even offline.
+          Master right-angled triangles, compound shapes, angles of elevation &amp; depression, and three-figure bearings—on your phone, tablet, laptop, or desktop, even without internet.
         </p>
         <div class="hero-pills">
           <span class="hero-pill">💧 Liquid Pythagoras Proof</span>
@@ -651,46 +665,55 @@
         </div>
       </div>
 
-      <!-- USE OFFLINE INSTRUCTIONS CARD -->
+      <!-- USE OFFLINE INSTRUCTIONS FOR PHONES, TABLETS, LAPTOPS & DESKTOPS -->
       <div class="offline-card">
         <div class="offline-card-head">
           <div>
-            <span class="lesson-tag" style="background:#dbeafe; color:#1e40af; margin-bottom:0.2rem;">📲 Save to Your Phone</span>
-            <h3 style="margin:0;">How to Use This App Offline (iPhone &amp; Android)</h3>
+            <span class="lesson-tag" style="background:#dbeafe; color:#1e40af; margin-bottom:0.2rem;">📲 Save &amp; Use Offline</span>
+            <h3 style="margin:0;">How to Use This App Offline (All Devices)</h3>
           </div>
           <span id="overview-cache-badge" class="q-badge" style="background:#ecfdf5; color:#065f46; padding:0.35rem 0.7rem;">● Checking offline cache...</span>
         </div>
-        <p style="margin:0 0 0.85rem; font-size:0.9rem; color:var(--ink);">
-          <strong>Step 1:</strong> Open this link <strong>once</strong> while connected to Wi-Fi or mobile data so your phone saves the app automatically.
+        <p style="margin:0 0 0.9rem; font-size:0.9rem; color:var(--ink);">
+          <strong>First Step on Any Device:</strong> Open this link <strong>once</strong> while connected to Wi-Fi or mobile data so the page and service worker save automatically onto your device.
         </p>
         <div class="offline-steps-grid">
           <div class="offline-device-box">
-            <h4>🍎 On iPhone / iPad (Safari)</h4>
+            <h4>🍎 iPhone &amp; iPad (Safari)</h4>
             <ol>
-              <li>Tap the <strong>Share</strong> button (the square with an upward arrow <strong>⎋</strong> at the bottom or top of Safari).</li>
-              <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
-              <li>Tap <strong>Add</strong> in the top-right corner.</li>
-              <li>Open it anytime from your Home Screen icon—even without internet!</li>
+              <li>Open the link once while online so it caches.</li>
+              <li>Tap the <strong>Share</strong> button (square with upward arrow <strong>⎋</strong>).</li>
+              <li>Scroll down, tap <strong>Add to Home Screen</strong>, and tap <strong>Add</strong>.</li>
+              <li>Open it anytime from your Home Screen icon—even without internet.</li>
             </ol>
           </div>
           <div class="offline-device-box">
-            <h4>🤖 On Android (Chrome)</h4>
+            <h4>🤖 Android Phones &amp; Tablets (Chrome)</h4>
             <ol>
-              <li>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner of Chrome.</li>
-              <li>Tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>).</li>
-              <li>Confirm by tapping <strong>Add / Install</strong>.</li>
-              <li>Launch it straight from your Home Screen whenever you are offline.</li>
+              <li>Open the link once while online so it caches.</li>
+              <li>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner.</li>
+              <li>Tap <strong>Add to Home screen</strong> or <strong>Install app</strong> and confirm.</li>
+              <li>Launch it straight from your Home Screen when offline.</li>
+            </ol>
+          </div>
+          <div class="offline-device-box">
+            <h4>💻 Laptops &amp; Desktops (Win, Mac, Chromebook)</h4>
+            <ol>
+              <li>Open the link once while online so the page and service worker cache.</li>
+              <li><strong>Chrome / Edge:</strong> Click the <strong>Install</strong> icon in the address bar (or menu <strong>⋮ / ⋯</strong> → <strong>Cast, save, and share → Install page as app…</strong>).</li>
+              <li><strong>Safari (macOS):</strong> Click <strong>File → Add to Dock</strong> on supported macOS versions—or bookmark/keep the tab cached.</li>
+              <li>Reopen the installed app or bookmarked page anytime without internet.</li>
             </ol>
           </div>
         </div>
         <p style="margin:0.85rem 0 0; font-size:0.84rem; color:var(--muted);">
-          🔄 <strong>Updates:</strong> If your teacher updates the app later, simply open it once while connected to the internet to refresh your saved version. <em>(Note: External YouTube video links require internet, while all lessons, labs, and 60 questions work offline.)</em>
+          🔄 <strong>Remember:</strong> If the app is updated later, open it once with an internet connection to refresh your cached version. <em>(External YouTube tutorial links require internet; all lessons, labs, and 60 questions work offline.)</em>
         </p>
       </div>
 
       <div class="callout warn">
         <span class="callout-title">⚠️ Calculator Golden Rule — Check DEG Mode First!</span>
-        Ensure your scientific calculator shows <strong>D</strong> or <strong>DEG</strong> on the screen (never RAD or GRAD). Quick check: compute <code>tan(45)</code> — if it equals <strong>1</strong>, you are ready! Always keep full calculator decimals during intermediate steps and only round at the final answer.
+        Ensure your scientific calculator shows <strong>D</strong> or <strong>DEG</strong> on the screen (never RAD or GRAD). Quick check: compute <code>tan(45)</code> — if it equals <strong>1</strong>, you are ready! Keep full calculator decimals during intermediate steps and only round at the final answer.
       </div>
 
       <div class="checklist-panel">
@@ -1174,7 +1197,7 @@ function updateOnlineStatusUI() {
       ov.textContent = '● Offline Ready ✓ Saved on this Device';
     } else {
       ov.style.background = '#eff6ff'; ov.style.color = '#1e40af';
-      ov.textContent = '● Online — Host via HTTPS to enable Home Screen caching';
+      ov.textContent = '● Online — Open via HTTPS to enable offline caching';
     }
   }
 }
@@ -1258,6 +1281,8 @@ const confCanvas = document.getElementById('confetti-canvas');
 let confParticles = [], confAnimId = null;
 function launchConfetti() {
   const W = window.innerWidth, H = window.innerHeight;
+  confCanvas.style.display = 'block';
+  confCanvas.style.visibility = 'visible';
   confCanvas.width = W; confCanvas.height = H;
   const ctx = confCanvas.getContext('2d');
   const colors = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#7c3aed', '#06b6d4'];
@@ -1281,7 +1306,12 @@ function launchConfetti() {
       }
     });
     if (alive) confAnimId = requestAnimationFrame(step);
-    else { ctx.clearRect(0, 0, W, H); confAnimId = null; }
+    else {
+      ctx.clearRect(0, 0, W, H);
+      confCanvas.style.display = 'none';
+      confCanvas.style.visibility = 'hidden';
+      confAnimId = null;
+    }
   }
   confAnimId = requestAnimationFrame(step);
 }
@@ -1373,7 +1403,7 @@ function jumpToPracticeTopic(topic) {
   if (btn) filterQuestions(topic, btn);
 }
 
-/* Canvas Helpers */
+/* Canvas Helpers (scoped strictly to <canvas> elements) */
 function setupCanvas(canvas, logicalW, logicalH) {
   const dpr = window.devicePixelRatio || 1;
   canvas.width = logicalW * dpr; canvas.height = logicalH * dpr;
@@ -1413,6 +1443,9 @@ function bindTouchCanvas(canvas, onStart, onMove, onEnd) {
     };
     window.addEventListener('pointerup', finish);
     window.addEventListener('pointercancel', finish);
+    window.addEventListener('blur', () => {
+      if (activePtr !== null) { activePtr = null; onEnd(); }
+    });
   } else {
     canvas.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); onStart(e); }, { passive: false });
     canvas.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); onMove(e); }, { passive: false });

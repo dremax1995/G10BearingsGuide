@@ -1,11 +1,9 @@
 /* ============================================================================
    SERVICE WORKER — Grade 10 Trigonometry & Geometry Studio
    ============================================================================
-   HOW TO UPDATE LATER:
-   Whenever you edit index.html, manifest.json, or icons, bump CACHE_VERSION
-   (e.g., 'trig-studio-v1.0.0' -> 'trig-studio-v1.0.1') and re-upload.
+   Bumped CACHE_VERSION to 'trig-studio-v1.0.1' to push scroll & UI updates.
    ============================================================================ */
-const CACHE_VERSION = 'trig-studio-v1.0.0';
+const CACHE_VERSION = 'trig-studio-v1.0.1';
 
 const CORE_ASSETS = [
   './',
@@ -14,7 +12,6 @@ const CORE_ASSETS = [
   './icon.svg'
 ];
 
-// Optional PNG icons (cached if present, ignored if you only deploy icon.svg)
 const OPTIONAL_ASSETS = [
   './icon-192.png',
   './icon-512.png'
@@ -51,8 +48,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation / HTML: Network-first with fast cache fallback so updates apply
-  // immediately when online, while still loading offline reliably.
   if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(req)
@@ -70,7 +65,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets (manifest, icons): Cache-first with network fallback
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
