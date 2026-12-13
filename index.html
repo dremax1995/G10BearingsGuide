@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Trig Studio" />
+  <title>Grade 10 Trigonometry &amp; Geometry Studio</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --success-light: #ecfdf5;
+      --warning: #f59e0b;
+      --warning-light: #fffbeb;
+      --danger: #ef4444;
+      --danger-light: #fef2f2;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --sidebar-w: 285px;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      max-width: 100%;
+      overscroll-behavior-y: none;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    button, label, select, input {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #0f172a;
+      color: #e2e8f0;
+      position: fixed;
+      top: 0; left: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
+      z-index: 120;
+      transition: transform 0.25s ease;
+    }
+    .brand {
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .brand-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+    .brand h1 { font-size: 1.08rem; margin: 0; color: #ffffff; line-height: 1.3; }
+    .brand p { margin: 0.2rem 0 0; font-size: 0.78rem; color: #94a3b8; }
+
+    /* Online / Offline Status Pill */
+    .net-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.42rem 0.7rem;
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .net-pill.online { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .net-pill.offline { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+    .net-pill-mini {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .net-pill-mini.online { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+    .net-pill-mini.offline { background: rgba(245,158,11,0.25); color: #fcd34d; }
+
+    .sound-toggle-btn {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e2e8f0;
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sound-toggle-btn:hover { background: rgba(255,255,255,0.14); }
+
+    .nav-group-title {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      font-weight: 700;
+      margin: 0.9rem 0 0.35rem 0.6rem;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 9px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.86rem;
+      margin-bottom: 0.2rem;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      width: 100%;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.09); color: #ffffff; }
+    .nav-link.active { background: var(--primary); color: #ffffff; font-weight: 600; }
+    .nav-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px; height: 22px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.12);
+      font-size: 0.74rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .nav-link.active .nav-num { background: rgba(255,255,255,0.25); }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 110;
+    }
+    .sidebar-backdrop.open { display: block; }
+
+    .mobile-header {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 95;
+      background: #0f172a;
+      color: white;
+      padding: calc(0.7rem + env(safe-area-inset-top, 0px)) calc(1rem + env(safe-area-inset-right, 0px)) 0.7rem calc(1rem + env(safe-area-inset-left, 0px));
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .menu-btn {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: white;
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Main Content & Page Switching */
+    .main-content {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      padding: 1.8rem 2.2rem 3.5rem;
+      max-width: 1120px;
+    }
+
+    .page-view { display: none; animation: pageFade 0.22s ease; }
+    .page-view.active-page { display: block; }
+    @keyframes pageFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0284c7 100%);
+      color: white;
+      border-radius: 18px;
+      padding: 1.85rem;
+      margin-bottom: 1.35rem;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.22);
+    }
+    .hero-banner h2 { margin: 0 0 0.5rem; font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.25; }
+    .hero-banner p { margin: 0; opacity: 0.94; max-width: 780px; font-size: 0.96rem; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+    .hero-pill {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.24);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.79rem;
+      font-weight: 500;
+    }
+
+    /* Use Offline Card on Homepage */
+    .offline-card {
+      background: #ffffff;
+      border: 2px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin: 1.25rem 0;
+      box-shadow: var(--shadow);
+    }
+    .offline-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .offline-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+    .offline-device-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+      font-size: 0.88rem;
+    }
+    .offline-device-box h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.95rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .offline-device-box ol {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .offline-device-box li { margin-bottom: 0.3rem; }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .overview-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      box-shadow: var(--shadow);
+    }
+    .overview-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .overview-card h4 { margin: 0.35rem 0; color: #0f172a; }
+    .overview-card p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    /* Mastery Checklist */
+    .checklist-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      margin: 1.35rem 0;
+      box-shadow: var(--shadow);
+    }
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 0.65rem;
+    }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .checklist-item:hover { border-color: #93c5fd; background: #f0f9ff; }
+    .checklist-item.checked { background: var(--success-light); border-color: #6ee7b7; color: #065f46; }
+    .checklist-item input[type="checkbox"] {
+      width: 18px; height: 18px; margin-top: 2px;
+      accent-color: var(--success); cursor: pointer; flex-shrink: 0;
+    }
+    .checklist-text strong { display: block; font-size: 0.88rem; line-height: 1.3; }
+    .checklist-text small { display: block; font-size: 0.77rem; color: var(--muted); margin-top: 0.15rem; }
+    .checklist-item.checked .checklist-text small { color: #047857; }
+
+    /* Section Card */
+    .lesson-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 1rem;
+      margin-bottom: 1.3rem;
+    }
+    .lesson-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+    .section-header h2 { margin: 0; font-size: clamp(1.25rem, 2.8vw, 1.5rem); color: #0f172a; }
+
+    .section-progress-widget {
+      min-width: 235px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      font-size: 0.8rem;
+    }
+    .sec-prog-top { display: flex; justify-content: space-between; font-weight: 700; color: #0f172a; margin-bottom: 0.35rem; }
+    .sec-prog-track { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .sec-prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #10b981); transition: width 0.35s ease; }
+
+    .video-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 4px solid #e11d48;
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.4rem 0 0.5rem;
+    }
+    .video-box-title { font-weight: 700; color: #881337; font-size: 0.95rem; margin-bottom: 0.55rem; display: flex; align-items: center; gap: 0.45rem; }
+    .video-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    a.video-btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      background: #ffffff; color: #be123c; border: 1px solid #fda4af;
+      padding: 0.45rem 0.85rem; border-radius: 8px; text-decoration: none;
+      font-size: 0.84rem; font-weight: 600; transition: all 0.15s ease;
+    }
+    a.video-btn:hover { background: #e11d48; color: #ffffff; border-color: #e11d48; }
+
+    .page-nav-footer {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border);
+    }
+
+    h3 { color: #0f172a; margin: 1.4rem 0 0.65rem; font-size: 1.15rem; }
+
+    .callout { border-left: 4px solid var(--primary); background: var(--primary-light); padding: 1rem 1.2rem; border-radius: 0 10px 10px 0; margin: 1rem 0; }
+    .callout.warn { border-left-color: var(--warning); background: var(--warning-light); }
+    .callout.success { border-left-color: var(--success); background: var(--success-light); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-light); }
+    .callout-title { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin: 1rem 0; }
+    .formula-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; }
+    .formula-big { font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); font-family: "Cambria Math", Georgia, serif; margin: 0.35rem 0; }
+
+    /* Interactive Lab Containers */
+    .lab-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 1.15rem; margin: 1.3rem 0; }
+    .lab-title { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem; }
+    .lab-title h4 { margin: 0; font-size: 1.05rem; color: #0f172a; display: flex; align-items: center; gap: 0.45rem; }
+    .lab-badge { font-size: 0.7rem; background: #0f172a; color: #38bdf8; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 700; text-transform: uppercase; }
+    .lab-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.15rem; align-items: start; }
+
+    canvas.interactive-canvas {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+      touch-action: none;
+      -ms-touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .drafting-grid {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(148,163,184,.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,.16) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148,163,184,.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148,163,184,.08) 1px, transparent 1px);
+      background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    }
+
+    .controls-panel { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 1rem; }
+    .control-row { margin-bottom: 0.85rem; }
+    .control-row label { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .num-field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem; margin-bottom: 0.85rem; }
+    .num-field-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.6rem; }
+    .num-field-box label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 0.2rem; }
+    .num-field-box input { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0.3rem 0.45rem; font-size: 0.92rem; font-weight: 700; color: #0f172a; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+    button.btn {
+      background: var(--primary); color: white; border: none; border-radius: 8px;
+      padding: 0.52rem 0.9rem; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+    button.btn:hover { background: var(--primary-dark); }
+    button.btn:active { transform: scale(0.98); }
+    button.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.btn.secondary { background: #e2e8f0; color: #1e293b; }
+    button.btn.secondary:hover { background: #cbd5e1; }
+    button.btn.active-tab { background: #0f172a; color: #ffffff; }
+    button.btn.success { background: var(--success); }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+    .stat-pill { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.65rem; font-size: 0.82rem; }
+    .stat-pill span.val { display: block; font-weight: 700; font-size: 1rem; color: #0f172a; }
+
+    .example-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 1.2rem 0; background: #fff; }
+    .example-head { background: #f1f5f9; padding: 0.75rem 1.1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; border-bottom: 1px solid var(--border); }
+    .example-body { padding: 1.1rem; display: grid; grid-template-columns: 1fr 1.25fr; gap: 1.2rem; align-items: center; }
+    .diagram-wrap { background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem; text-align: center; }
+    .diagram-wrap svg { max-width: 100%; height: auto; }
+    .math-steps { font-size: 0.94rem; }
+    .math-line { background: #f8fafc; border-left: 3px solid var(--accent); padding: 0.42rem 0.75rem; margin: 0.35rem 0; font-family: "Cambria Math", Georgia, serif; font-size: 1.02rem; }
+
+    .step-item { padding: 0.65rem 0.85rem; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid var(--border); background: #f8fafc; display: none; }
+    .step-item.visible { display: block; animation: pageFade 0.25s ease; }
+    .step-item.current { border-color: var(--primary); background: var(--primary-light); }
+
+    .angle-hotspot { cursor: pointer; }
+    .angle-hotspot:hover .arc-hit { stroke-width: 5; filter: drop-shadow(0 0 4px rgba(37,99,235,0.6)); }
+    .angle-hotspot:hover .badge-bg { fill: #2563eb; }
+    .angle-hotspot:hover .badge-txt { fill: #ffffff; }
+
+    .calc-stage { display: grid; grid-template-columns: 280px 1fr; gap: 1.25rem; align-items: start; margin-top: 0.85rem; }
+    .calc-svg-holder { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 0.75rem; text-align: center; }
+    .key-pulse { animation: keyGlow 0.9s infinite alternate; }
+    @keyframes keyGlow {
+      from { stroke: #facc15; stroke-width: 3; filter: drop-shadow(0 0 2px #facc15); }
+      to { stroke: #ef4444; stroke-width: 4; filter: drop-shadow(0 0 7px #ef4444); }
+    }
+
+    .table-scroll { overflow-x: auto; max-width: 100%; }
+    table.clean-table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.9rem; }
+    table.clean-table th, table.clean-table td { border: 1px solid var(--border); padding: 0.55rem 0.75rem; text-align: left; }
+    table.clean-table th { background: #f1f5f9; font-weight: 700; }
+
+    .topic-progress-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 0.75rem; margin-bottom: 1.2rem; }
+    .topic-prog-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.65rem 0.85rem; font-size: 0.8rem; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; align-items: center; }
+    .score-banner { margin-left: auto; background: #0f172a; color: white; padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+    .q-card { border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem; margin-bottom: 1.1rem; background: #ffffff; position: relative; }
+    .q-card.challenge-card { border: 2px solid #c4b5fd; background: #fdfcff; }
+    .q-meta { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.6rem; align-items: center; }
+    .q-badge { font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 6px; background: #e2e8f0; color: #334155; }
+    .q-badge.challenge { background: var(--purple); color: white; }
+    .q-badge.interactive-type { background: #dbeafe; color: #1e40af; }
+    .q-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1rem; align-items: center; }
+    .q-layout.no-diag { grid-template-columns: 1fr; }
+    .answer-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin-top: 0.85rem; }
+    .answer-input { padding: 0.48rem 0.75rem; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; width: 145px; }
+    .feedback-msg { margin-top: 0.65rem; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; display: none; }
+    .feedback-msg.ok { display: block; background: var(--success-light); color: #065f46; border: 1px solid #a7f3d0; }
+    .feedback-msg.bad { display: block; background: var(--danger-light); color: #991b1b; border: 1px solid #fecaca; }
+    .solution-drawer { display: none; margin-top: 0.85rem; padding: 0.95rem; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; font-size: 0.9rem; }
+    .solution-drawer.open { display: block; }
+    .sol-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0.9rem; align-items: center; }
+
+    .bear-draw-shell { position: relative; border: 1.5px solid #cbd5e1; border-radius: 12px; overflow: hidden; background-color: #f8fafc; margin-top: 0.75rem; overscroll-behavior: contain; }
+    .bear-draw-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.55rem 0.85rem; background: #f1f5f9; border-bottom: 1px solid #cbd5e1; font-size: 0.8rem; font-weight: 600; }
+    .bear-dist-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.6rem; margin-top: 0.7rem; }
+    .bear-dist-row { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.65rem; font-size: 0.83rem; font-weight: 600; }
+    .bear-dist-row input { width: 82px; padding: 0.3rem 0.45rem; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 700; }
+    .bear-dist-row select { padding: 0.3rem 0.35rem; border: 1px solid #cbd5e1; border-radius: 6px; font-weight: 600; background: #fff; }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 9998; }
+    #celebration-toast {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+      background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #ffffff;
+      padding: 1.2rem 2rem; border-radius: 20px; border: 3px solid #facc15;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.35); font-size: 1.35rem; font-weight: 800;
+      text-align: center; z-index: 9999; pointer-events: none; opacity: 0; display: none;
+    }
+    #celebration-toast.show { display: block; animation: popCelebrate 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .cel-emoji { display: block; font-size: 2.8rem; margin-bottom: 0.25rem; animation: bounceSpin 0.65s ease infinite alternate; }
+    @keyframes popCelebrate {
+      0% { opacity: 0; transform: translate(-50%, -45%) scale(0.4); }
+      20% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+      35% { transform: translate(-50%, -50%) scale(1); }
+      80% { opacity: 1; transform: translate(-50%, -52%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -65%) scale(0.9); }
+    }
+    @keyframes bounceSpin { from { transform: translateY(0) rotate(-6deg) scale(1); } to { transform: translateY(-8px) rotate(6deg) scale(1.12); } }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-header { display: flex; }
+      .main-content { margin-left: 0; padding: 1rem 0.9rem 3rem; }
+      .lesson-section { padding: 1.15rem; }
+      .lab-grid, .example-body, .q-layout, .calc-stage, .sol-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      input[type="number"], input[type="text"], select { font-size: 16px !important; }
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="celebration-toast"><span class="cel-emoji" id="cel-emoji">⭐</span><span id="cel-text">Congrats!</span></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="mobile-header">
+  <div style="display:flex; align-items:center; gap:0.5rem; min-width:0;">
+    <strong style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Trig Studio</strong>
+    <span id="mobile-net-pill" class="net-pill-mini online">● Online</span>
+  </div>
+  <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+</div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-badge">Grade 10 • Mathematics</div>
+      <h1>Trig &amp; Geometry Studio</h1>
+      <p>Right-Angled Triangles Interactive PWA</p>
+    </div>
+
+    <div id="net-status-pill" class="net-pill online">
+      <span id="net-status-text">● Online</span>
+      <span id="sw-status-text" style="font-weight:500; opacity:0.9;">Caching...</span>
+    </div>
+
+    <button class="sound-toggle-btn" id="sound-toggle-btn" onclick="toggleSound()">
+      <span>🔊 Sound Effects</span>
+      <span id="sound-status-lbl">ON</span>
+    </button>
+
+    <div class="nav-group-title">Getting Started</div>
+    <button class="nav-link active" data-page="page-overview" onclick="showPage('page-overview')"><span class="nav-num">★</span> Overview &amp; Offline Setup</button>
+
+    <div class="nav-group-title">Part 1: Pythagoras’ Theorem</div>
+    <button class="nav-link" data-page="page-lesson1" onclick="showPage('page-lesson1')"><span class="nav-num">1</span> Pythagoras &amp; Liquid Proof</button>
+    <button class="nav-link" data-page="page-lesson2" onclick="showPage('page-lesson2')"><span class="nav-num">2</span> Triples, Splitting &amp; 3D</button>
+
+    <div class="nav-group-title">Part 2: Trigonometric Ratios</div>
+    <button class="nav-link" data-page="page-lesson3" onclick="showPage('page-lesson3')"><span class="nav-num">3</span> SOH-CAH-TOA &amp; Scaling Lab</button>
+    <button class="nav-link" data-page="page-lesson4" onclick="showPage('page-lesson4')"><span class="nav-num">4</span> Sides, Angles &amp; Calculators</button>
+
+    <div class="nav-group-title">Part 3: Real-World Applications</div>
+    <button class="nav-link" data-page="page-lesson5" onclick="showPage('page-lesson5')"><span class="nav-num">5</span> Elevation &amp; Depression</button>
+    <button class="nav-link" data-page="page-lesson6" onclick="showPage('page-lesson6')"><span class="nav-num">6</span> Angle Properties Lab</button>
+    <button class="nav-link" data-page="page-lesson7" onclick="showPage('page-lesson7')"><span class="nav-num">7</span> Bearings &amp; Drawing Lab</button>
+
+    <div class="nav-group-title">Assessment &amp; Mastery</div>
+    <button class="nav-link" data-page="page-practice" onclick="showPage('page-practice')"><span class="nav-num">✓</span> Question Bank (60 Qs)</button>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- ==================== PAGE 0: OVERVIEW + OFFLINE INSTRUCTIONS + CHECKLIST ==================== -->
+    <div class="page-view active-page" id="page-overview">
+      <div class="hero-banner">
+        <h2>Grade 10 Trigonometry &amp; Geometry Studio</h2>
+        <p>
+          Master right-angled triangles, compound shapes, angles of elevation &amp; depression, and three-figure bearings—right on your phone, tablet, or computer, even offline.
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill">💧 Liquid Pythagoras Proof</span>
+          <span class="hero-pill">📐 Precision Trig Triangle Lab</span>
+          <span class="hero-pill">🖩 5-Model Calculator Animator</span>
+          <span class="hero-pill">🧭 Interactive Bearing Studio</span>
+          <span class="hero-pill">🏆 60 Practice &amp; Challenge Qs</span>
+        </div>
+      </div>
+
+      <!-- USE OFFLINE INSTRUCTIONS CARD -->
+      <div class="offline-card">
+        <div class="offline-card-head">
+          <div>
+            <span class="lesson-tag" style="background:#dbeafe; color:#1e40af; margin-bottom:0.2rem;">📲 Save to Your Phone</span>
+            <h3 style="margin:0;">How to Use This App Offline (iPhone &amp; Android)</h3>
+          </div>
+          <span id="overview-cache-badge" class="q-badge" style="background:#ecfdf5; color:#065f46; padding:0.35rem 0.7rem;">● Checking offline cache...</span>
+        </div>
+        <p style="margin:0 0 0.85rem; font-size:0.9rem; color:var(--ink);">
+          <strong>Step 1:</strong> Open this link <strong>once</strong> while connected to Wi-Fi or mobile data so your phone saves the app automatically.
+        </p>
+        <div class="offline-steps-grid">
+          <div class="offline-device-box">
+            <h4>🍎 On iPhone / iPad (Safari)</h4>
+            <ol>
+              <li>Tap the <strong>Share</strong> button (the square with an upward arrow <strong>⎋</strong> at the bottom or top of Safari).</li>
+              <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+              <li>Tap <strong>Add</strong> in the top-right corner.</li>
+              <li>Open it anytime from your Home Screen icon—even without internet!</li>
+            </ol>
+          </div>
+          <div class="offline-device-box">
+            <h4>🤖 On Android (Chrome)</h4>
+            <ol>
+              <li>Tap the <strong>three-dot menu (⋮)</strong> in the top-right corner of Chrome.</li>
+              <li>Tap <strong>Add to Home screen</strong> (or <strong>Install app</strong>).</li>
+              <li>Confirm by tapping <strong>Add / Install</strong>.</li>
+              <li>Launch it straight from your Home Screen whenever you are offline.</li>
+            </ol>
+          </div>
+        </div>
+        <p style="margin:0.85rem 0 0; font-size:0.84rem; color:var(--muted);">
+          🔄 <strong>Updates:</strong> If your teacher updates the app later, simply open it once while connected to the internet to refresh your saved version. <em>(Note: External YouTube video links require internet, while all lessons, labs, and 60 questions work offline.)</em>
+        </p>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-title">⚠️ Calculator Golden Rule — Check DEG Mode First!</span>
+        Ensure your scientific calculator shows <strong>D</strong> or <strong>DEG</strong> on the screen (never RAD or GRAD). Quick check: compute <code>tan(45)</code> — if it equals <strong>1</strong>, you are ready! Always keep full calculator decimals during intermediate steps and only round at the final answer.
+      </div>
+
+      <div class="checklist-panel">
+        <div class="checklist-header">
+          <div>
+            <h3 style="margin:0;">✅ Student Topic Mastery Checklist</h3>
+            <p style="margin:0.15rem 0 0; font-size:0.86rem; color:var(--muted);">Tick off each skill once you feel confident you understand and can solve problems on it.</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.65rem;">
+            <span class="q-badge" id="checklist-count-badge" style="background:#0f172a; color:#fff; font-size:0.82rem; padding:0.35rem 0.75rem;">0 / 10 Mastered</span>
+            <button class="btn secondary" onclick="resetMasteryChecklist()" style="padding:0.35rem 0.7rem; font-size:0.78rem;">↺ Reset</button>
+          </div>
+        </div>
+        <div class="checklist-grid" id="mastery-checklist-grid"></div>
+      </div>
+
+      <h3>Jump to a Lesson Page</h3>
+      <div class="overview-grid">
+        <div class="overview-card" onclick="showPage('page-lesson1')"><span class="lesson-tag">Lesson 1</span><h4>Pythagoras &amp; Liquid Proof</h4><p>Explore <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup> = <i>c</i><sup>2</sup> with the draining-square visualizer.</p></div>
+        <div class="overview-card" onclick="showPage('page-lesson2')"><span class="lesson-tag">Lesson 2</span><h4>Triples, Splitting &amp; 3D</h4><p>Scaled triples, splitting triangles with height, and 3D cuboids.</p></div>
+        <div class="overview-card" onclick="showPage('page-lesson3')"><span class="lesson-tag">Lesson 3</span><h4>SOH-CAH-TOA &amp; Scaling Lab</h4><p>Drag vertices or type exact sides/angles to see constant ratios.</p></div>
+        <div class="overview-card" onclick="showPage('page-lesson4')"><span class="lesson-tag">Lesson 4</span><h4>Sides, Angles &amp; Calculators</h4><p>Numerator vs. denominator rules + animated 5-model calculator guide.</p></div>
+        <div class="overview-card" onclick="showPage('page-lesson5')"><span class="lesson-tag">Lesson 5</span><h4>Elevation &amp; Depression</h4><p>Guided step-by-step cliff/boat, tree, and skyscraper diagrams.</p></div>
+        <div class="overview-card" onclick="showPage('page-lesson6')"><span class="lesson-tag">Lesson 6</span><h4>Angle Properties Lab</h4><p>Interactive 360° point, 180° straight line, and parallel North lines.</p></div>
+        <div class="overview-card" onclick="showPage('page-lesson7')"><span class="lesson-tag">Lesson 7</span><h4>Bearings &amp; Drawing Lab</h4><p>Explore back-bearings, right-angled routes, and draw your own.</p></div>
+        <div class="overview-card" onclick="showPage('page-practice')"><span class="lesson-tag">Practice</span><h4>60-Question Bank (15 each)</h4><p>Clickable diagrams, drawable bearings, sound &amp; celebrations.</p></div>
+      </div>
+
+      <div class="page-nav-footer">
+        <span></span>
+        <button class="btn" onclick="showPage('page-lesson1')">Start Lesson 1: Pythagoras’ Theorem →</button>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 1: LESSON 1 ==================== -->
+    <div class="page-view" id="page-lesson1">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Lesson 1 • Foundations</span><h2>Pythagoras’ Theorem &amp; The Hypotenuse</h2></div>
+          <div class="section-progress-widget" data-topic-prog="pythagoras"></div>
+        </div>
+        <p>In any <strong>right-angled triangle</strong>, the longest side is always directly opposite the 90° right angle—the <strong>hypotenuse</strong> (<i>c</i>). The area of the squares on the two shorter legs (<i>a</i> and <i>b</i>) added together equals the area of the square on the hypotenuse:</p>
+        <div class="formula-grid">
+          <div class="formula-card"><div>Finding the Hypotenuse (<i>c</i>)</div><div class="formula-big"><i>c</i><sup>2</sup> = <i>a</i><sup>2</sup> + <i>b</i><sup>2</sup></div><small>Add the squares of the two shorter sides</small></div>
+          <div class="formula-card"><div>Finding a Shorter Side (<i>a</i> or <i>b</i>)</div><div class="formula-big"><i>a</i><sup>2</sup> = <i>c</i><sup>2</sup> − <i>b</i><sup>2</sup></div><small>Subtract shorter side<sup>2</sup> from hypotenuse<sup>2</sup></small></div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-title"><h4>💧 Interactive Proof: Liquid Pouring Visualizer</h4><span class="lab-badge">Interactive Lab</span></div>
+          <p style="margin-top:0; font-size:0.9rem; color:var(--muted);">Adjust legs <strong>a</strong> and <strong>b</strong>, then press <strong>Pour Liquid</strong> to watch Square <i>a</i><sup>2</sup> and Square <i>b</i><sup>2</sup> drain completely into Square <i>c</i><sup>2</sup>!</p>
+          <div class="lab-grid">
+            <div><canvas id="pythag-canvas" class="interactive-canvas" width="680" height="470"></canvas></div>
+            <div class="controls-panel">
+              <div class="control-row"><label><span>Vertical Side <strong>a</strong></span><span id="py-a-val">3 cm</span></label><input type="range" id="py-a" min="2" max="7" step="0.5" value="3" /></div>
+              <div class="control-row"><label><span>Horizontal Side <strong>b</strong></span><span id="py-b-val">4 cm</span></label><input type="range" id="py-b" min="2" max="7" step="0.5" value="4" /></div>
+              <div class="control-row"><label><span>Drain Progress</span><span id="py-p-val">0%</span></label><input type="range" id="py-progress" min="0" max="100" step="1" value="0" /></div>
+              <div class="btn-row"><button class="btn" onclick="startPythagPour()">💧 Pour Liquid</button><button class="btn secondary" onclick="resetPythagPour()">↺ Reset</button></div>
+              <div style="font-size:0.8rem; font-weight:700; margin-top:0.6rem; color:var(--muted);">Quick Presets:</div>
+              <div class="btn-row"><button class="btn secondary" onclick="setPythagPreset(3,4)">3–4–5</button><button class="btn secondary" onclick="setPythagPreset(6,4.5)">4.5–6–7.5</button><button class="btn secondary" onclick="setPythagPreset(2.5,6)">2.5–6–6.5</button><button class="btn secondary" onclick="setPythagPreset(5,5)">5–5–√50</button></div>
+              <div class="stat-grid">
+                <div class="stat-pill" style="border-left:4px solid #ef4444;">Square a²<span class="val" id="py-area-a">9.00</span></div>
+                <div class="stat-pill" style="border-left:4px solid #0ea5e9;">Square b²<span class="val" id="py-area-b">16.00</span></div>
+                <div class="stat-pill" style="border-left:4px solid #7c3aed;">Liquid in c²<span class="val" id="py-area-filled">0.00 / 25.00</span></div>
+                <div class="stat-pill" style="border-left:4px solid #10b981;">Hypotenuse c<span class="val" id="py-c-val">5.00 cm</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 1.1 — Finding the Hypotenuse</span><span class="q-badge">Addition Form</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 240 200" width="220"><polygon points="50,30 50,165 180,165" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.5"/><rect x="50" y="150" width="15" height="15" fill="none" stroke="#1d4ed8" stroke-width="2"/><line x1="80" y1="135" x2="112" y2="105" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,2"/><text x="12" y="105" font-size="14" font-weight="bold">12 cm</text><text x="100" y="185" font-size="14" font-weight="bold">5 cm</text><text x="125" y="92" font-size="14" font-weight="bold" fill="#dc2626" transform="rotate(46 125 92)">x cm</text><text x="64" y="146" font-size="10" fill="#dc2626" font-weight="bold">opp. 90°</text></svg></div>
+            <div class="math-steps"><p>Let <i>a</i> = 12 cm, <i>b</i> = 5 cm, and hypotenuse <i>c</i> = <i>x</i>.</p><div class="math-line">x² = 12² + 5² = 144 + 25 = 169</div><div class="math-line">x = √169 = <strong>13 cm</strong></div></div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 1.2 — Transposing for a Shorter Side</span><span class="q-badge">Subtraction Form</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 240 200" width="220"><polygon points="50,25 50,165 180,165" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/><rect x="50" y="150" width="15" height="15" fill="none" stroke="#059669" stroke-width="2"/><text x="15" y="100" font-size="14" font-weight="bold" fill="#dc2626">x cm</text><text x="98" y="185" font-size="14" font-weight="bold">10 cm</text><text x="125" y="88" font-size="14" font-weight="bold" transform="rotate(47 125 88)">26 cm</text></svg></div>
+            <div class="math-steps"><p>Here 26 cm is opposite the right angle, so <i>c</i> = 26 and <i>b</i> = 10.</p><div class="math-line">x² = 26² − 10² = 676 − 100 = 576</div><div class="math-line">x = √576 = <strong>24 cm</strong></div></div>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <div class="video-box-title">📺 Video Tutorials (Requires Internet)</div>
+          <div class="video-links">
+            <a class="video-btn" href="https://youtu.be/JCG4HHGVqiY" target="_blank" rel="noopener">▶ Pythagoras’ Theorem Basics</a>
+            <a class="video-btn" href="https://youtu.be/cXve5dcL4HQ" target="_blank" rel="noopener">▶ Finding Hypotenuse &amp; Shorter Sides</a>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn secondary" onclick="showPage('page-overview')">← Overview</button>
+          <button class="btn" onclick="showPage('page-lesson2')">Next: Lesson 2 →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 2: LESSON 2 ==================== -->
+    <div class="page-view" id="page-lesson2">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Lesson 2 • Extension</span><h2>Pythagorean Triples, Compound Shapes &amp; 3D</h2></div>
+          <div class="section-progress-widget" data-topic-prog="pythagoras"></div>
+        </div>
+        <h3>1. Pythagorean Triples &amp; Scaled Triangles</h3>
+        <p>Recognizing whole-number triples and their multiples lets you check answers quickly (always show full working on written papers):</p>
+        <div class="table-scroll">
+          <table class="clean-table">
+            <thead><tr><th>Base Triple</th><th>× 2</th><th>× 0.5</th><th>× 50</th></tr></thead>
+            <tbody>
+              <tr><td><strong>3 – 4 – 5</strong></td><td>6 – 8 – 10</td><td>1.5 – 2 – 2.5</td><td>150 – 200 – 250</td></tr>
+              <tr><td><strong>5 – 12 – 13</strong></td><td>10 – 24 – 26</td><td>2.5 – 6 – 6.5</td><td>250 – 600 – 650</td></tr>
+              <tr><td><strong>8 – 15 – 17</strong></td><td>16 – 30 – 34</td><td>4 – 7.5 – 8.5</td><td>400 – 750 – 850</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Splitting Non-Right Triangles &amp; 3D Cuboids</h3>
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 2.1 — Splitting a Triangle with Height</span><span class="q-badge">Compound Δ</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 320 190" width="300"><polygon points="30,150 110,40 290,150" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><line x1="110" y1="40" x2="110" y2="150" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/><rect x="110" y="136" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="1.8"/><rect x="96" y="136" width="14" height="14" fill="none" stroke="#dc2626" stroke-width="1.8"/><text x="50" y="88" font-size="13" font-weight="bold" transform="rotate(-54 50 88)">3 m</text><text x="195" y="85" font-size="13" font-weight="bold" transform="rotate(31 195 85)">5.5 m</text><text x="116" y="105" font-size="13" font-weight="bold" fill="#dc2626">1.2 m</text><text x="65" y="169" font-size="13" font-weight="bold">a</text><text x="195" y="169" font-size="13" font-weight="bold">b</text><text x="145" y="185" font-size="12" fill="#475569">Total Base x = a + b</text></svg></div>
+            <div class="math-steps">
+              <div class="math-line">Left Δ: a = √(3² − 1.2²) = √7.56 ≈ 2.750 m</div>
+              <div class="math-line">Right Δ: b = √(5.5² − 1.2²) = √28.81 ≈ 5.367 m</div>
+              <div class="math-line">x = a + b = 8.117 ≈ <strong>8.1 m (1 d.p.)</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 2.2 — Zipline &amp; 3D Cuboid Diagonal</span><span class="q-badge">Worded &amp; 3D</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 280 175" width="260"><rect x="45" y="55" width="150" height="75" fill="none" stroke="#0f172a" stroke-width="2"/><rect x="85" y="25" width="150" height="75" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="45" y1="55" x2="85" y2="25" stroke="#0f172a" stroke-width="2"/><line x1="195" y1="55" x2="235" y2="25" stroke="#0f172a" stroke-width="2"/><line x1="195" y1="130" x2="235" y2="100" stroke="#0f172a" stroke-width="2"/><line x1="45" y1="130" x2="85" y2="100" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4,3"/><polygon points="45,130 235,100 235,25" fill="rgba(124,58,237,0.12)" stroke="#7c3aed" stroke-width="2.2"/><line x1="45" y1="130" x2="235" y2="100" stroke="#0ea5e9" stroke-width="2.2"/><rect x="223" y="88" width="12" height="12" fill="none" stroke="#7c3aed" stroke-width="1.6"/><text x="32" y="140" font-size="12" font-weight="bold">A</text><text x="195" y="144" font-size="12" font-weight="bold">B</text><text x="240" y="104" font-size="12" font-weight="bold">C</text><text x="240" y="25" font-size="12" font-weight="bold">H</text><text x="115" y="146" font-size="11" font-weight="bold">10 cm</text><text x="220" y="122" font-size="11" font-weight="bold">3 cm</text><text x="241" y="65" font-size="11" font-weight="bold">4 cm</text><text x="125" y="72" font-size="11" font-weight="bold" fill="#7c3aed">AH</text></svg></div>
+            <div class="math-steps">
+              <p>Find the 3D space diagonal <i>AH</i> across a 10 cm × 3 cm × 4 cm box:</p>
+              <div class="math-line">Base ΔABC: AC² = 10² + 3² = 109</div>
+              <div class="math-line">Vertical ΔACH: AH = √(109 + 4²) = √125 ≈ <strong>11.2 cm</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <div class="video-box-title">📺 Video Tutorials (Requires Internet)</div>
+          <div class="video-links">
+            <a class="video-btn" href="https://youtu.be/cXve5dcL4HQ" target="_blank" rel="noopener">▶ Double Pythagoras &amp; Worded Problems</a>
+            <a class="video-btn" href="https://youtu.be/VZtfz8Jz9Yo" target="_blank" rel="noopener">▶ 3D Pythagoras &amp; Cuboids</a>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn secondary" onclick="showPage('page-lesson1')">← Lesson 1</button>
+          <div class="btn-row" style="margin:0;">
+            <button class="btn secondary" onclick="jumpToPracticeTopic('pythagoras')">Practice (15 Qs)</button>
+            <button class="btn" onclick="showPage('page-lesson3')">Next: Lesson 3 →</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 3: LESSON 3 ==================== -->
+    <div class="page-view" id="page-lesson3">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Lesson 3 • SOH-CAH-TOA</span><h2>Trigonometric Ratios &amp; Triangle Scaling</h2></div>
+          <div class="section-progress-widget" data-topic-prog="trig"></div>
+        </div>
+        <p>Relative to an acute angle θ, the <strong>Hypotenuse</strong> is opposite 90°, the <strong>Opposite</strong> is across from θ, and the <strong>Adjacent</strong> touches θ.</p>
+        <div class="formula-grid">
+          <div class="formula-card" style="border-top:4px solid #ef4444;"><div><strong>SOH</strong> (Sine)</div><div class="formula-big">sin θ = Opp / Hyp</div></div>
+          <div class="formula-card" style="border-top:4px solid #10b981;"><div><strong>CAH</strong> (Cosine)</div><div class="formula-big">cos θ = Adj / Hyp</div></div>
+          <div class="formula-card" style="border-top:4px solid #3b82f6;"><div><strong>TOA</strong> (Tangent)</div><div class="formula-big">tan θ = Opp / Adj</div></div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-title"><h4>📐 Interactive Trig Lab: Drag, Stretch &amp; Type Exact Values</h4><span class="lab-badge">Interactive Lab</span></div>
+          <p style="margin-top:0; font-size:0.9rem; color:var(--muted);">Drag handles <strong>A</strong> or <strong>B</strong>, OR type exact values on the right. Slide <strong>Scale (k)</strong> to resize the triangle without changing θ—the ratios stay identical!</p>
+          <div class="lab-grid">
+            <div><canvas id="trig-canvas" class="interactive-canvas" width="660" height="420"></canvas></div>
+            <div class="controls-panel">
+              <div class="num-field-grid">
+                <div class="num-field-box" style="border-left:4px solid #ef4444;"><label for="in-trig-opp">Opposite Side</label><input type="number" id="in-trig-opp" step="0.1" min="0.5" max="20" value="3.00" /></div>
+                <div class="num-field-box" style="border-left:4px solid #10b981;"><label for="in-trig-adj">Adjacent Side</label><input type="number" id="in-trig-adj" step="0.1" min="0.5" max="20" value="4.00" /></div>
+                <div class="num-field-box" style="border-left:4px solid #f59e0b;"><label for="in-trig-ang">Active Angle (°)</label><input type="number" id="in-trig-ang" step="0.5" min="5" max="85" value="36.9" /></div>
+                <div class="num-field-box" style="border-left:4px solid #3b82f6;"><label>Hypotenuse (auto)</label><input type="text" id="in-trig-hyp" readonly value="5.00" style="background:#f1f5f9;" /></div>
+              </div>
+              <div class="control-row"><label><span>Scale Triangle (k) — Locks Angle!</span><span id="trig-scale-val">1.00×</span></label><input type="range" id="trig-scale" min="0.5" max="1.6" step="0.05" value="1" /></div>
+              <div class="btn-row"><button class="btn" id="trig-angle-toggle" onclick="toggleTrigRefAngle()">Reference Angle: θ at B</button><button class="btn secondary" onclick="resetTrigLab()">↺ Reset (3-4-5)</button></div>
+              <div style="margin-top:0.85rem; background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:0.75rem; font-size:0.88rem;">
+                <div style="font-weight:700; margin-bottom:0.35rem;">Live Trigonometric Ratios:</div>
+                <div id="trig-ratio-sin" style="margin:0.2rem 0;"></div>
+                <div id="trig-ratio-cos" style="margin:0.2rem 0;"></div>
+                <div id="trig-ratio-tan" style="margin:0.2rem 0;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 3.1 — Switching Reference Angles</span><span class="q-badge">Ratio ID</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 240 200" width="215"><polygon points="55,25 55,165 185,165" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/><rect x="55" y="150" width="15" height="15" fill="none" stroke="#0f172a" stroke-width="2"/><path d="M 55,60 A 35,35 0 0,0 78,52" fill="none" stroke="#2563eb" stroke-width="2"/><path d="M 150,165 A 35,35 0 0,1 163,139" fill="none" stroke="#dc2626" stroke-width="2"/><text x="42" y="22" font-size="13" font-weight="bold">A</text><text x="40" y="178" font-size="13" font-weight="bold">C</text><text x="190" y="178" font-size="13" font-weight="bold">B</text><text x="64" y="76" font-size="12" font-weight="bold" fill="#2563eb">23°</text><text x="136" y="155" font-size="13" font-weight="bold" fill="#dc2626">θ</text><text x="36" y="102" font-size="14" font-weight="bold">y</text><text x="115" y="182" font-size="14" font-weight="bold">x</text><text x="128" y="88" font-size="13" font-weight="bold" transform="rotate(47 128 88)">5 m</text></svg></div>
+            <div class="math-steps"><div class="math-line">From θ: sin θ = y / 5  and  tan θ = y / x</div><div class="math-line">From 23°: cos 23° = y / 5</div></div>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <div class="video-box-title">📺 Video Tutorials (Requires Internet)</div>
+          <div class="video-links">
+            <a class="video-btn" href="https://www.youtube.com/watch?v=g8VCHoSk5_o" target="_blank" rel="noopener">▶ Trigonometry: Basic Introduction</a>
+            <a class="video-btn" href="https://www.youtube.com/watch?v=oOoWgEcyYqs" target="_blank" rel="noopener">▶ Identifying Opp, Adj, Hyp</a>
+          </div>
+        </div>
+
+        <div class="page-nav-footer"><button class="btn secondary" onclick="showPage('page-lesson2')">← Lesson 2</button><button class="btn" onclick="showPage('page-lesson4')">Next: Lesson 4 →</button></div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 4: LESSON 4 ==================== -->
+    <div class="page-view" id="page-lesson4">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Lesson 4 • Solving Right Triangles</span><h2>Finding Missing Sides, Angles &amp; Calculator Guide</h2></div>
+          <div class="section-progress-widget" data-topic-prog="trig"></div>
+        </div>
+        <h3>1. Unknown in Numerator (Multiply) vs. Denominator (Divide)</h3>
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 4.1 — Unknown in the Numerator (Multiply!)</span><span class="q-badge">Numerator</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 250 200" width="230"><polygon points="55,25 55,165 195,165" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/><rect x="55" y="150" width="15" height="15" fill="none" stroke="#059669" stroke-width="2"/><path d="M 158,165 A 37,37 0 0,1 169,139" fill="none" stroke="#dc2626" stroke-width="2"/><text x="135" y="154" font-size="13" font-weight="bold" fill="#dc2626">24°</text><text x="32" y="102" font-size="14" font-weight="bold" fill="#2563eb">y</text><text x="120" y="184" font-size="14" font-weight="bold" fill="#dc2626">x</text><text x="130" y="85" font-size="13" font-weight="bold" transform="rotate(45 130 85)">8 cm</text></svg></div>
+            <div class="math-steps"><div class="math-line">cos 24° = x / 8  ⇒  x = 8 × cos(24°) = <strong>7.31 cm</strong></div><div class="math-line">sin 24° = y / 8  ⇒  y = 8 × sin(24°) = <strong>3.25 cm</strong></div></div>
+          </div>
+        </div>
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 4.2 — Unknown in the Denominator (Divide!)</span><span class="q-badge">Denominator</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 260 200" width="235"><polygon points="50,30 50,165 205,165" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.2"/><rect x="50" y="150" width="15" height="15" fill="none" stroke="#1d4ed8" stroke-width="2"/><path d="M 167,165 A 38,38 0 0,1 175,139" fill="none" stroke="#dc2626" stroke-width="2"/><text x="142" y="154" font-size="13" font-weight="bold" fill="#dc2626">36°</text><text x="10" y="102" font-size="13" font-weight="bold">10 cm</text><text x="115" y="185" font-size="13" font-weight="bold" fill="#dc2626">x cm</text><text x="135" y="90" font-size="13" font-weight="bold" fill="#2563eb" transform="rotate(41 135 90)">h cm</text></svg></div>
+            <div class="math-steps"><div class="math-line">tan 36° = 10 / x  ⇒  x = 10 / tan(36°) = <strong>13.76 cm</strong></div><div class="math-line">sin 36° = 10 / h  ⇒  h = 10 / sin(36°) = <strong>17.01 cm</strong></div></div>
+          </div>
+        </div>
+
+        <h3>2. Compound Triangles &amp; Inverse Trig</h3>
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 4.3 — Compound Triangle (Two-Step)</span><span class="q-badge">Inverse Trig</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 310 180" width="285"><polygon points="30,145 190,35 265,145" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/><line x1="190" y1="35" x2="190" y2="145" stroke="#2563eb" stroke-width="2"/><rect x="176" y="131" width="14" height="14" fill="none" stroke="#2563eb" stroke-width="1.8"/><rect x="190" y="131" width="14" height="14" fill="none" stroke="#2563eb" stroke-width="1.8"/><path d="M 240,145 A 25,25 0 0,1 251,124" fill="none" stroke="#dc2626" stroke-width="2"/><text x="90" y="80" font-size="13" font-weight="bold" transform="rotate(-34 90 80)">20 cm</text><text x="100" y="162" font-size="13" font-weight="bold">16 cm</text><text x="220" y="162" font-size="13" font-weight="bold">8 cm</text><text x="196" y="95" font-size="13" font-weight="bold" fill="#2563eb">x</text><text x="225" y="138" font-size="13" font-weight="bold" fill="#dc2626">θ</text></svg></div>
+            <div class="math-steps"><div class="math-line">Step 1: x = √(20² − 16²) = <strong>12 cm</strong></div><div class="math-line">Step 2: tan θ = 12 / 8 = 1.5  ⇒  θ = tan⁻¹(1.5) = <strong>56.3°</strong></div></div>
+          </div>
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-title"><h4>🖩 Interactive Calculator Guide (5 Models • Animated Keystrokes)</h4><span class="lab-badge">Calculator Animator</span></div>
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">1. Choose Calculator Model:</div>
+          <div class="btn-row" id="calc-model-tabs">
+            <button class="btn active-tab" onclick="setCalcModel('el501', this)">Sharp EL-501X (1-Line)</button>
+            <button class="btn secondary" onclick="setCalcModel('el531', this)">Sharp EL-531WBBL (2-Line)</button>
+            <button class="btn secondary" onclick="setCalcModel('ti30', this)">TI-30XIIS (2-Line)</button>
+            <button class="btn secondary" onclick="setCalcModel('fx991', this)">Casio fx-991ES (Natural)</button>
+            <button class="btn secondary" onclick="setCalcModel('fx350', this)">Casio fx-350ES (Natural)</button>
+          </div>
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted); margin-top:0.5rem;">2. Choose Operation:</div>
+          <div class="btn-row" id="calc-op-tabs">
+            <button class="btn active-tab" onclick="setCalcOp('deg', this)">Set DEG Mode</button>
+            <button class="btn secondary" onclick="setCalcOp('tan45', this)">Find tan(45°)</button>
+            <button class="btn secondary" onclick="setCalcOp('asin', this)">Find sin⁻¹(1/2)</button>
+            <button class="btn secondary" onclick="setCalcOp('side', this)">Solve 8 × cos(24°)</button>
+          </div>
+          <div class="calc-stage">
+            <div class="calc-svg-holder" id="calc-svg-holder"></div>
+            <div class="controls-panel">
+              <div id="calc-model-note" class="callout" style="margin-top:0; font-size:0.86rem;"></div>
+              <div id="calc-step-list" style="margin:0.75rem 0;"></div>
+              <div class="btn-row"><button class="btn secondary" onclick="prevCalcStep()">← Prev Key</button><button class="btn" onclick="nextCalcStep()">Next Key →</button><button class="btn success" onclick="playCalcAuto()">▶ Auto-Play</button><button class="btn secondary" onclick="resetCalcStep()">↺ Restart</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <div class="video-box-title">📺 Video Tutorials (Requires Internet)</div>
+          <div class="video-links">
+            <a class="video-btn" href="https://youtu.be/x3Cd8HJCvII" target="_blank" rel="noopener">▶ Finding Missing Side Lengths</a>
+            <a class="video-btn" href="https://youtu.be/LhswRR8jmks" target="_blank" rel="noopener">▶ Finding Missing Angles</a>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn secondary" onclick="showPage('page-lesson3')">← Lesson 3</button>
+          <div class="btn-row" style="margin:0;"><button class="btn secondary" onclick="jumpToPracticeTopic('trig')">Practice (15 Qs)</button><button class="btn" onclick="showPage('page-lesson5')">Next: Lesson 5 →</button></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 5: LESSON 5 ==================== -->
+    <div class="page-view" id="page-lesson5">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Lesson 5 • Guided Walkthroughs</span><h2>Angles of Elevation &amp; Depression</h2></div>
+          <div class="section-progress-widget" data-topic-prog="elevation"></div>
+        </div>
+        <p>Both angles are <strong>always measured from a horizontal eye-level line</strong>—never from a vertical wall or pole! Because horizontal lines are parallel, the angle of depression from <i>A</i> to <i>B</i> equals the angle of elevation from <i>B</i> to <i>A</i> (alternate Z-angles).</p>
+
+        <div class="lab-box">
+          <div class="lab-title"><h4>🔭 Guided Diagram Walkthroughs (Step-by-Step)</h4><span class="lab-badge">Guided Examples</span></div>
+          <div class="btn-row">
+            <button class="btn active-tab" id="guide-tab-0" onclick="selectGuide(0)">1. Cliff &amp; Boat</button>
+            <button class="btn secondary" id="guide-tab-1" onclick="selectGuide(1)">2. Girl &amp; Tree (Eye Height!)</button>
+            <button class="btn secondary" id="guide-tab-2" onclick="selectGuide(2)">3. Building &amp; Skyscraper</button>
+          </div>
+          <div class="lab-grid" style="margin-top:0.8rem;">
+            <div class="diagram-wrap" id="guide-svg-box"></div>
+            <div>
+              <div id="guide-problem-text" style="font-weight:600; margin-bottom:0.75rem;"></div>
+              <div id="guide-steps-container"></div>
+              <div class="btn-row" style="margin-top:0.75rem;"><button class="btn" id="guide-next-btn" onclick="nextGuideStep()">Reveal Next Step →</button><button class="btn secondary" onclick="resetGuideSteps()">↺ Restart Steps</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <div class="video-box-title">📺 Video Tutorials (Requires Internet)</div>
+          <div class="video-links">
+            <a class="video-btn" href="https://www.youtube.com/watch?v=uyKvSe6Ltgs" target="_blank" rel="noopener">▶ Elevation &amp; Depression Word Problems</a>
+            <a class="video-btn" href="https://www.youtube.com/watch?v=7ONj6TKvi2g" target="_blank" rel="noopener">▶ Identifying Angles on Diagrams</a>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn secondary" onclick="showPage('page-lesson4')">← Lesson 4</button>
+          <div class="btn-row" style="margin:0;"><button class="btn secondary" onclick="jumpToPracticeTopic('elevation')">Practice (15 Qs)</button><button class="btn" onclick="showPage('page-lesson6')">Next: Lesson 6 →</button></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 6: LESSON 6 ==================== -->
+    <div class="page-view" id="page-lesson6">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Lesson 6 • Prerequisite for Bearings</span><h2>Angle Properties on Parallel North Lines</h2></div>
+          <div class="section-progress-widget" data-topic-prog="bearings"></div>
+        </div>
+        <p>Because <strong>all North lines are parallel</strong>: angles around a point sum to <strong>360°</strong>, angles on a straight line sum to <strong>180°</strong>, co-interior angles sum to <strong>180°</strong>, and alternate/corresponding angles are <strong>equal</strong>.</p>
+
+        <div class="lab-box">
+          <div class="lab-title"><h4>📏 Interactive Angle Properties Explorer</h4><span class="lab-badge">Interactive Lab</span></div>
+          <div class="btn-row">
+            <button class="btn active-tab" id="ang-tab-point" onclick="setAngleLabMode('point')">Angles at a Point (360°)</button>
+            <button class="btn secondary" id="ang-tab-line" onclick="setAngleLabMode('line')">Straight Line (180°)</button>
+            <button class="btn secondary" id="ang-tab-parallel" onclick="setAngleLabMode('parallel')">Parallel North Lines</button>
+          </div>
+          <div class="lab-grid" style="margin-top:0.8rem;">
+            <div><canvas id="angles-canvas" class="interactive-canvas" width="660" height="410"></canvas></div>
+            <div class="controls-panel" id="angles-controls"></div>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <div class="video-box-title">📺 Video Tutorials (Requires Internet)</div>
+          <div class="video-links">
+            <a class="video-btn" href="https://www.youtube.com/watch?v=wPs1lVtd3Nw" target="_blank" rel="noopener">▶ Angles in Parallel Lines</a>
+            <a class="video-btn" href="https://www.youtube.com/watch?v=fDkInj6sje8" target="_blank" rel="noopener">▶ Angle Rules Practice</a>
+          </div>
+        </div>
+
+        <div class="page-nav-footer"><button class="btn secondary" onclick="showPage('page-lesson5')">← Lesson 5</button><button class="btn" onclick="showPage('page-lesson7')">Next: Lesson 7 →</button></div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 7: LESSON 7 ==================== -->
+    <div class="page-view" id="page-lesson7">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Lesson 7 • Navigation &amp; Right Triangles</span><h2>Bearings &amp; The Interactive Drawing Studio</h2></div>
+          <div class="section-progress-widget" data-topic-prog="bearings"></div>
+        </div>
+        <div class="callout">
+          <span class="callout-title">Three Golden Rules of Bearings:</span>
+          1. Always measure from <strong>North</strong>. &nbsp;2. Always turn <strong>clockwise</strong>. &nbsp;3. Write as a <strong>3-digit angle</strong> (e.g., 035°).<br/>
+          <em>“Bearing of <strong>A from B</strong>”</em> means stand at <strong>B</strong>, face North, and turn clockwise toward <strong>A</strong>.
+        </div>
+
+        <div class="lab-box">
+          <div class="lab-title"><h4>🧭 Interactive Bearing Builder &amp; Drawing Studio</h4><span class="lab-badge">Interactive Lab</span></div>
+          <div class="btn-row">
+            <button class="btn active-tab" id="bear-tab-single" onclick="setBearingMode('single')">Mode 1: "To" &amp; "From"</button>
+            <button class="btn secondary" id="bear-tab-right" onclick="setBearingMode('right')">Mode 2: Right-Angled 2-Leg</button>
+            <button class="btn secondary" id="bear-tab-draw" onclick="setBearingMode('draw')">Mode 3: Draw-Your-Own Practice</button>
+          </div>
+          <div id="bearing-explore-wrap" class="lab-grid" style="margin-top:0.8rem;">
+            <div><canvas id="bearing-canvas" class="interactive-canvas" width="660" height="440"></canvas></div>
+            <div class="controls-panel" id="bearing-controls"></div>
+          </div>
+          <div id="bearing-draw-studio-wrap" style="display:none; margin-top:0.8rem;">
+            <div id="lesson7-draw-studio-mount"></div>
+          </div>
+        </div>
+
+        <div class="example-card">
+          <div class="example-head"><span>Worked Example 7.1 — Right-Angled Bearing Route (<i>A</i> → <i>B</i> → <i>C</i>)</span><span class="q-badge">2-Leg Right Δ</span></div>
+          <div class="example-body">
+            <div class="diagram-wrap"><svg viewBox="0 0 300 230" width="280"><polygon points="65,90 175,180 235,95" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2.3"/><path d="M 164,171 L 173,160 L 184,169" fill="none" stroke="#dc2626" stroke-width="2"/><line x1="65" y1="90" x2="65" y2="25" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/><text x="61" y="18" font-size="11" font-weight="bold" fill="#334155">N</text><line x1="175" y1="180" x2="175" y2="48" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/><text x="171" y="40" font-size="11" font-weight="bold" fill="#334155">N</text><line x1="235" y1="95" x2="235" y2="25" stroke="#475569" stroke-width="1.8" stroke-dasharray="4,3"/><text x="231" y="18" font-size="11" font-weight="bold" fill="#334155">N</text><path d="M 65,64 A 26,26 0 0,1 85,107" fill="none" stroke="#dc2626" stroke-width="2"/><circle cx="65" cy="90" r="4" fill="#0f172a"/><text x="48" y="95" font-size="12" font-weight="bold">A</text><circle cx="175" cy="180" r="4" fill="#0f172a"/><text x="171" y="198" font-size="12" font-weight="bold">B</text><circle cx="235" cy="95" r="4" fill="#0f172a"/><text x="242" y="99" font-size="12" font-weight="bold">C</text><text x="86" y="74" font-size="11" font-weight="bold" fill="#dc2626">125°</text><text x="148" y="142" font-size="11" fill="#059669" font-weight="bold">55°</text><text x="180" y="142" font-size="11" fill="#2563eb" font-weight="bold">35°</text><text x="95" y="152" font-size="12" font-weight="bold">4 km</text><text x="212" y="150" font-size="12" font-weight="bold">3 km</text></svg></div>
+            <div class="math-steps">
+              <p>Fly 4 km from <i>A</i> to <i>B</i> on 125°, then 3 km from <i>B</i> to <i>C</i> on 035°.</p>
+              <div class="math-line">1. ∠ABC = (180° − 125°) + 35° = 55° + 35° = <strong>90°</strong></div>
+              <div class="math-line">2. AC = √(4² + 3²) = <strong>5 km</strong></div>
+              <div class="math-line">3. Bearing C from A = 125° − tan⁻¹(3/4) = <strong>088.1°</strong></div>
+              <div class="math-line">4. Bearing A from C = 088.1° + 180° = <strong>268.1°</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="video-box">
+          <div class="video-box-title">📺 Video Tutorials (Requires Internet)</div>
+          <div class="video-links">
+            <a class="video-btn" href="https://youtu.be/RMDl6zmuSF0" target="_blank" rel="noopener">▶ Three-Figure Bearings</a>
+            <a class="video-btn" href="https://www.youtube.com/watch?v=cSKAqfGXOPI" target="_blank" rel="noopener">▶ Bearing Navigation Problems</a>
+            <a class="video-btn" href="https://youtu.be/RUh66-tYf74" target="_blank" rel="noopener">▶ Bearings with Trigonometry</a>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn secondary" onclick="showPage('page-lesson6')">← Lesson 6</button>
+          <div class="btn-row" style="margin:0;"><button class="btn secondary" onclick="jumpToPracticeTopic('bearings')">Practice (15 Qs)</button><button class="btn" onclick="showPage('page-practice')">Question Bank (60 Qs) →</button></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PAGE 8: QUESTION BANK (60 QUESTIONS) ==================== -->
+    <div class="page-view" id="page-practice">
+      <section class="lesson-section">
+        <div class="section-header">
+          <div><span class="lesson-tag">Practice &amp; Mastery • 60 Questions (15 per Section)</span><h2>Question Bank &amp; Challenge Zone</h2></div>
+          <div class="score-banner" id="score-banner">Total Score: 0 / 60</div>
+        </div>
+        <div class="topic-progress-grid" id="qb-topic-progress-grid"></div>
+        <div class="filter-bar" id="qb-filter-bar">
+          <button class="btn active-tab" data-filter="all" onclick="filterQuestions('all', this)">All (60)</button>
+          <button class="btn secondary" data-filter="pythagoras" onclick="filterQuestions('pythagoras', this)">Pythagoras (15)</button>
+          <button class="btn secondary" data-filter="trig" onclick="filterQuestions('trig', this)">Trig Ratios (15)</button>
+          <button class="btn secondary" data-filter="elevation" onclick="filterQuestions('elevation', this)">Elevation &amp; Dep. (15)</button>
+          <button class="btn secondary" data-filter="bearings" onclick="filterQuestions('bearings', this)">Bearings (15)</button>
+          <button class="btn secondary" data-filter="challenge" onclick="filterQuestions('challenge', this)">🏆 Challenges (12)</button>
+        </div>
+        <div id="question-bank-container"></div>
+        <div class="page-nav-footer"><button class="btn secondary" onclick="showPage('page-lesson7')">← Lesson 7</button><button class="btn secondary" onclick="showPage('page-overview')">Overview ★</button></div>
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================================
+   1. PWA SERVICE WORKER + ONLINE/OFFLINE INDICATOR + SOUND + CELEBRATIONS
+   ============================================================================ */
+let swCachedReady = false;
+function updateOnlineStatusUI() {
+  const online = navigator.onLine;
+  const pill = document.getElementById('net-status-pill');
+  const txt = document.getElementById('net-status-text');
+  const swTxt = document.getElementById('sw-status-text');
+  const mob = document.getElementById('mobile-net-pill');
+  const ov = document.getElementById('overview-cache-badge');
+  if (pill && txt) {
+    pill.className = 'net-pill ' + (online ? 'online' : 'offline');
+    txt.textContent = online ? '● Online' : '● Offline Mode';
+    if (swTxt) swTxt.textContent = swCachedReady ? 'Offline Ready ✓' : (online ? 'Web Mode' : 'Cached');
+  }
+  if (mob) {
+    mob.className = 'net-pill-mini ' + (online ? 'online' : 'offline');
+    mob.textContent = online ? '● Online' : '● Offline';
+  }
+  if (ov) {
+    if (!online) {
+      ov.style.background = '#fffbeb'; ov.style.color = '#92400e';
+      ov.textContent = '● Offline Mode Active — Running from Saved Cache';
+    } else if (swCachedReady) {
+      ov.style.background = '#ecfdf5'; ov.style.color = '#065f46';
+      ov.textContent = '● Offline Ready ✓ Saved on this Device';
+    } else {
+      ov.style.background = '#eff6ff'; ov.style.color = '#1e40af';
+      ov.textContent = '● Online — Host via HTTPS to enable Home Screen caching';
+    }
+  }
+}
+window.addEventListener('online', updateOnlineStatusUI);
+window.addEventListener('offline', updateOnlineStatusUI);
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(reg => {
+      if (reg.active) { swCachedReady = true; updateOnlineStatusUI(); }
+      reg.addEventListener('updatefound', () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener('statechange', () => {
+          if (nw.state === 'activated') { swCachedReady = true; updateOnlineStatusUI(); }
+        });
+      });
+    }).catch(() => updateOnlineStatusUI());
+    navigator.serviceWorker.ready.then(() => { swCachedReady = true; updateOnlineStatusUI(); });
+  });
+}
+
+/* iOS Safari-safe Web Audio Unlocking */
+let soundEnabled = true, audioCtx = null, iosAudioUnlocked = false;
+function unlockAudioContext() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    if (!iosAudioUnlocked) {
+      const buf = audioCtx.createBuffer(1, 1, 22050);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf; src.connect(audioCtx.destination); src.start(0);
+      iosAudioUnlocked = true;
+    }
+    return audioCtx;
+  } catch (e) { return null; }
+}
+document.addEventListener('pointerdown', unlockAudioContext, { once: true });
+document.addEventListener('touchstart', unlockAudioContext, { once: true, passive: true });
+
+function toggleSound() {
+  unlockAudioContext();
+  soundEnabled = !soundEnabled;
+  document.getElementById('sound-status-lbl').textContent = soundEnabled ? 'ON' : 'MUTED';
+  document.getElementById('sound-toggle-btn').firstElementChild.textContent = soundEnabled ? '🔊 Sound Effects' : '🔇 Sound Effects';
+  if (soundEnabled) playDing();
+}
+function playDing() {
+  if (!soundEnabled) return;
+  const ctx = unlockAudioContext(); if (!ctx) return;
+  const now = ctx.currentTime;
+  [[659.25, 0, 0.09], [880, 0.07, 0.16]].forEach(([freq, delay, dur]) => {
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + delay);
+    gain.gain.setValueAtTime(0.001, now + delay);
+    gain.gain.exponentialRampToValueAtTime(0.22, now + delay + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now + delay); osc.stop(now + delay + dur + 0.01);
+  });
+}
+function playEhh() {
+  if (!soundEnabled) return;
+  const ctx = unlockAudioContext(); if (!ctx) return;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator(), filter = ctx.createBiquadFilter(), gain = ctx.createGain();
+  osc.type = 'sawtooth'; osc.frequency.setValueAtTime(165, now);
+  osc.frequency.linearRampToValueAtTime(132, now + 0.17);
+  filter.type = 'lowpass'; filter.frequency.setValueAtTime(460, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+  osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  osc.start(now); osc.stop(now + 0.19);
+}
+
+/* Confetti & Celebrations */
+const confCanvas = document.getElementById('confetti-canvas');
+let confParticles = [], confAnimId = null;
+function launchConfetti() {
+  const W = window.innerWidth, H = window.innerHeight;
+  confCanvas.width = W; confCanvas.height = H;
+  const ctx = confCanvas.getContext('2d');
+  const colors = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#7c3aed', '#06b6d4'];
+  confParticles = Array.from({ length: 85 }, () => ({
+    x: W * (0.25 + Math.random() * 0.5), y: H * 0.55,
+    vx: (Math.random() - 0.5) * 14, vy: -Math.random() * 14 - 4,
+    size: 5 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)],
+    rot: Math.random() * 360, vrot: (Math.random() - 0.5) * 14, life: 1
+  }));
+  if (confAnimId) cancelAnimationFrame(confAnimId);
+  function step() {
+    ctx.clearRect(0, 0, W, H);
+    let alive = false;
+    confParticles.forEach(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += 0.42; p.rot += p.vrot; p.life -= 0.015;
+      if (p.life > 0 && p.y < H + 30) {
+        alive = true; ctx.save(); ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.65);
+        ctx.restore();
+      }
+    });
+    if (alive) confAnimId = requestAnimationFrame(step);
+    else { ctx.clearRect(0, 0, W, H); confAnimId = null; }
+  }
+  confAnimId = requestAnimationFrame(step);
+}
+const CELEBRATIONS = [
+  { type: 'confetti', emoji: '🎉', text: 'Awesome! Confetti Time!' },
+  { type: 'star', emoji: '⭐', text: 'Congrats! Gold Star!' },
+  { type: 'thumb', emoji: '👍', text: 'Thumbs Up! Spot On!' },
+  { type: 'trophy', emoji: '🏆', text: 'Mastery! Brilliant Work!' },
+  { type: 'rocket', emoji: '🚀', text: 'Boom! Keep Going!' }
+];
+let toastTimer = null;
+function triggerCelebration() {
+  const pick = CELEBRATIONS[Math.floor(Math.random() * CELEBRATIONS.length)];
+  if (pick.type === 'confetti' || Math.random() < 0.45) launchConfetti();
+  const toast = document.getElementById('celebration-toast');
+  document.getElementById('cel-emoji').textContent = pick.emoji;
+  document.getElementById('cel-text').textContent = pick.text;
+  toast.classList.remove('show'); void toast.offsetWidth; toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
+}
+
+/* Mastery Checklist */
+const MASTERY_ITEMS = [
+  { id: 'm1', title: 'Identify the Hypotenuse', desc: 'Spot the longest side opposite the 90° angle.' },
+  { id: 'm2', title: 'Pythagoras (Add & Subtract)', desc: 'Solve for c using a²+b² or shorter side using c²−b².' },
+  { id: 'm3', title: 'Triples & Splitting Triangles', desc: 'Use 3-4-5 / 5-12-13 & split triangles with height.' },
+  { id: 'm4', title: '3D Cuboid Diagonals', desc: 'Apply Pythagoras twice through base & vertical Δs.' },
+  { id: 'm5', title: 'SOH-CAH-TOA & Scaling', desc: 'Label Opp, Adj, Hyp correctly when θ moves.' },
+  { id: 'm6', title: 'Numerator vs. Denominator', desc: 'Know when to multiply vs. divide for a missing side.' },
+  { id: 'm7', title: 'Inverse Trig & Calculator DEG', desc: 'Find missing angles using sin⁻¹, cos⁻¹, tan⁻¹.' },
+  { id: 'm8', title: 'Elevation & Depression', desc: 'Measure from horizontal eye level & add eye height.' },
+  { id: 'm9', title: 'Parallel North Angle Rules', desc: 'Apply 360° point, 180° line, and co-interior angles.' },
+  { id: 'm10', title: 'Draw & Solve Bearings', desc: 'Use 3-figure clockwise bearings and back-bearings.' }
+];
+let masteryState = {};
+try { masteryState = JSON.parse(localStorage.getItem('g10_trig_mastery') || '{}'); } catch (e) {}
+function renderMasteryChecklist() {
+  const grid = document.getElementById('mastery-checklist-grid');
+  if (!grid) return;
+  let count = 0;
+  grid.innerHTML = MASTERY_ITEMS.map(item => {
+    const checked = !!masteryState[item.id]; if (checked) count++;
+    return `<label class="checklist-item ${checked ? 'checked' : ''}"><input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleMasteryItem('${item.id}', this.checked)" /><span class="checklist-text"><strong>${item.title}</strong><small>${item.desc}</small></span></label>`;
+  }).join('');
+  document.getElementById('checklist-count-badge').textContent = `${count} / ${MASTERY_ITEMS.length} Mastered`;
+}
+function toggleMasteryItem(id, val) {
+  unlockAudioContext();
+  masteryState[id] = val;
+  try { localStorage.setItem('g10_trig_mastery', JSON.stringify(masteryState)); } catch (e) {}
+  renderMasteryChecklist();
+  if (val) playDing();
+}
+function resetMasteryChecklist() {
+  masteryState = {};
+  try { localStorage.setItem('g10_trig_mastery', '{}'); } catch (e) {}
+  renderMasteryChecklist();
+}
+
+/* Page Navigation */
+function toggleSidebar(forceState) {
+  const sb = document.getElementById('sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  const open = (typeof forceState === 'boolean') ? forceState : !sb.classList.contains('open');
+  sb.classList.toggle('open', open);
+  bd.classList.toggle('open', open);
+}
+function showPage(pageId) {
+  document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active-page'));
+  const target = document.getElementById(pageId);
+  if (target) target.classList.add('active-page');
+  document.querySelectorAll('.nav-link').forEach(btn => btn.classList.toggle('active', btn.dataset.page === pageId));
+  if (window.innerWidth <= 960) toggleSidebar(false);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  if (pageId === 'page-lesson1') drawPythagLab();
+  if (pageId === 'page-lesson3') drawTrigLab();
+  if (pageId === 'page-lesson6') drawAngleLab();
+  if (pageId === 'page-lesson7') {
+    if (bearMode === 'draw') redrawAllActiveBearingStudios(); else drawBearingLab();
+  }
+  if (pageId === 'page-practice') setTimeout(redrawAllActiveBearingStudios, 30);
+  updateAllTopicProgressBars();
+}
+function jumpToPracticeTopic(topic) {
+  showPage('page-practice');
+  const btn = document.querySelector(`#qb-filter-bar button[data-filter="${topic}"]`);
+  if (btn) filterQuestions(topic, btn);
+}
+
+/* Canvas Helpers */
+function setupCanvas(canvas, logicalW, logicalH) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = logicalW * dpr; canvas.height = logicalH * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+function getCanvasPos(canvas, evt, logW, logH) {
+  const rect = canvas.getBoundingClientRect();
+  let cx, cy;
+  if (evt.touches && evt.touches.length) { cx = evt.touches[0].clientX; cy = evt.touches[0].clientY; }
+  else if (evt.changedTouches && evt.changedTouches.length) { cx = evt.changedTouches[0].clientX; cy = evt.changedTouches[0].clientY; }
+  else { cx = evt.clientX; cy = evt.clientY; }
+  return { x: (cx - rect.left) * (logW / rect.width), y: (cy - rect.top) * (logH / rect.height) };
+}
+function bindTouchCanvas(canvas, onStart, onMove, onEnd) {
+  let activePtr = null;
+  const getId = e => (typeof e.pointerId === 'number') ? e.pointerId : 't';
+  if (window.PointerEvent) {
+    canvas.addEventListener('pointerdown', e => {
+      if (activePtr !== null) return;
+      if (e.cancelable) e.preventDefault();
+      activePtr = getId(e);
+      if (canvas.setPointerCapture && typeof e.pointerId === 'number') { try { canvas.setPointerCapture(e.pointerId); } catch (err) {} }
+      onStart(e);
+    }, { passive: false });
+    window.addEventListener('pointermove', e => {
+      if (activePtr === null || getId(e) !== activePtr) return;
+      if (e.cancelable) e.preventDefault();
+      onMove(e);
+    }, { passive: false });
+    const finish = e => {
+      if (activePtr === null || getId(e) !== activePtr) return;
+      if (canvas.releasePointerCapture && typeof e.pointerId === 'number') { try { canvas.releasePointerCapture(e.pointerId); } catch (err) {} }
+      activePtr = null;
+      onEnd(e);
+    };
+    window.addEventListener('pointerup', finish);
+    window.addEventListener('pointercancel', finish);
+  } else {
+    canvas.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); onStart(e); }, { passive: false });
+    canvas.addEventListener('touchmove', e => { if (e.cancelable) e.preventDefault(); onMove(e); }, { passive: false });
+    canvas.addEventListener('touchend', onEnd, { passive: false });
+    canvas.addEventListener('mousedown', onStart);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onEnd);
+  }
+}
+
+/* ============================================================================
+   2. PYTHAGORAS LIQUID POURING LAB
+   ============================================================================ */
+const pyCanvas = document.getElementById('pythag-canvas');
+let pyA = 3, pyB = 4, pyP = 0, pyAnimId = null, pyWavePhase = 0;
+
+function clipBelowY(poly, yCut) {
+  const out = [];
+  for (let i = 0; i < poly.length; i++) {
+    const p1 = poly[i], p2 = poly[(i + 1) % poly.length];
+    const in1 = p1.y >= yCut, in2 = p2.y >= yCut;
+    if (in1 && in2) out.push(p2);
+    else if (in1 && !in2) { const t = (yCut - p1.y)/(p2.y - p1.y); out.push({ x: p1.x + t*(p2.x - p1.x), y: yCut }); }
+    else if (!in1 && in2) { const t = (yCut - p1.y)/(p2.y - p1.y); out.push({ x: p1.x + t*(p2.x - p1.x), y: yCut }); out.push(p2); }
+  }
+  return out;
+}
+function polyArea(poly) {
+  let area = 0;
+  for (let i = 0; i < poly.length; i++) { const p1 = poly[i], p2 = poly[(i + 1) % poly.length]; area += (p1.x*p2.y - p2.x*p1.y); }
+  return Math.abs(area) / 2;
+}
+function findWaterYForFraction(poly, frac) {
+  if (frac <= 0) return Math.max(...poly.map(p => p.y)) + 2;
+  if (frac >= 1) return Math.min(...poly.map(p => p.y)) - 2;
+  const target = polyArea(poly) * frac;
+  let lo = Math.min(...poly.map(p => p.y)), hi = Math.max(...poly.map(p => p.y));
+  for (let k = 0; k < 24; k++) { const mid = (lo + hi) / 2; if (polyArea(clipBelowY(poly, mid)) > target) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function drawPythagLab() {
+  if (!pyCanvas) return;
+  const W = 680, H = 470, ctx = setupCanvas(pyCanvas, W, H);
+  ctx.clearRect(0, 0, W, H);
+  const a = pyA, b = pyB, c = Math.hypot(a, b), pad = 34;
+  const s = Math.min((W - 2*pad)/(2*a + b), (H - 2*pad)/(a + 2*b));
+  const boxW = (2*a + b)*s, boxH = (a + 2*b)*s, startX = (W - boxW)/2, startY = (H - boxH)/2;
+  const cx = startX + a*s, cy = startY + (a + b)*s;
+  const A = { x: cx, y: cy - a*s }, B = { x: cx + b*s, y: cy }, C = { x: cx, y: cy };
+  const Ap = { x: A.x + a*s, y: A.y - b*s }, Bp = { x: B.x + a*s, y: B.y - b*s };
+  const frac = pyP / 100, remain = 1 - frac;
+
+  const sqAX = cx - a*s, sqAY = cy - a*s, sqAS = a*s;
+  ctx.save(); ctx.beginPath(); ctx.rect(sqAX, sqAY, sqAS, sqAS); ctx.fillStyle = '#fff1f2'; ctx.fill(); ctx.clip();
+  if (remain > 0.002) {
+    const levelY = sqAY + (1 - remain)*sqAS;
+    ctx.beginPath(); ctx.moveTo(sqAX, sqAY + sqAS);
+    for (let x = sqAX; x <= sqAX + sqAS; x += 6) ctx.lineTo(x, levelY + (frac > 0 && frac < 1 ? Math.sin(x*0.08 + pyWavePhase)*2.5 : 0));
+    ctx.lineTo(sqAX + sqAS, sqAY + sqAS); ctx.closePath(); ctx.fillStyle = 'rgba(239,68,68,0.78)'; ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(220,38,38,0.22)'; ctx.lineWidth = 1;
+  for (let i = 1; i < a; i++) { ctx.beginPath(); ctx.moveTo(sqAX+i*s, sqAY); ctx.lineTo(sqAX+i*s, sqAY+sqAS); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sqAX, sqAY+i*s); ctx.lineTo(sqAX+sqAS, sqAY+i*s); ctx.stroke(); }
+  ctx.restore(); ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 2.2; ctx.strokeRect(sqAX, sqAY, sqAS, sqAS);
+
+  const sqBX = cx, sqBY = cy, sqBS = b*s;
+  ctx.save(); ctx.beginPath(); ctx.rect(sqBX, sqBY, sqBS, sqBS); ctx.fillStyle = '#f0f9ff'; ctx.fill(); ctx.clip();
+  if (remain > 0.002) {
+    const levelY = sqBY + (1 - remain)*sqBS;
+    ctx.beginPath(); ctx.moveTo(sqBX, sqBY + sqBS);
+    for (let x = sqBX; x <= sqBX + sqBS; x += 6) ctx.lineTo(x, levelY + (frac > 0 && frac < 1 ? Math.sin(x*0.08 - pyWavePhase)*2.5 : 0));
+    ctx.lineTo(sqBX + sqBS, sqBY + sqBS); ctx.closePath(); ctx.fillStyle = 'rgba(14,165,233,0.78)'; ctx.fill();
+  }
+  ctx.strokeStyle = 'rgba(2,132,199,0.22)'; ctx.lineWidth = 1;
+  for (let i = 1; i < b; i++) { ctx.beginPath(); ctx.moveTo(sqBX+i*s, sqBY); ctx.lineTo(sqBX+i*s, sqBY+sqBS); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sqBX, sqBY+i*s); ctx.lineTo(sqBX+sqBS, sqBY+i*s); ctx.stroke(); }
+  ctx.restore(); ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.2; ctx.strokeRect(sqBX, sqBY, sqBS, sqBS);
+
+  const sqC = [A, Ap, Bp, B];
+  ctx.save(); ctx.beginPath(); ctx.moveTo(sqC[0].x, sqC[0].y); sqC.slice(1).forEach(p=>ctx.lineTo(p.x,p.y)); ctx.closePath();
+  ctx.fillStyle = '#faf5ff'; ctx.fill(); ctx.clip();
+  if (frac > 0.002) {
+    const yWater = findWaterYForFraction(sqC, frac);
+    const minX = Math.min(...sqC.map(p=>p.x)), maxX = Math.max(...sqC.map(p=>p.x)), maxY = Math.max(...sqC.map(p=>p.y));
+    ctx.beginPath(); ctx.moveTo(minX-5, maxY+5);
+    for (let x = minX-5; x <= maxX+5; x += 6) ctx.lineTo(x, yWater + (frac > 0 && frac < 1 ? Math.sin(x*0.07 + pyWavePhase*1.3)*2.5 : 0));
+    ctx.lineTo(maxX+5, maxY+5); ctx.closePath();
+    const grad = ctx.createLinearGradient(0, yWater, 0, maxY);
+    grad.addColorStop(0, 'rgba(139,92,246,0.85)'); grad.addColorStop(1, 'rgba(109,40,217,0.92)');
+    ctx.fillStyle = grad; ctx.fill();
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(sqC[0].x, sqC[0].y); sqC.slice(1).forEach(p=>ctx.lineTo(p.x,p.y)); ctx.closePath();
+  ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2.5; ctx.stroke();
+
+  if (frac > 0.01 && frac < 0.99) {
+    ctx.save(); ctx.setLineDash([7,6]); ctx.lineDashOffset = -pyWavePhase*6; ctx.lineWidth = 4;
+    ctx.strokeStyle = 'rgba(239,68,68,0.7)'; ctx.beginPath(); ctx.moveTo(cx-a*s*0.35, cy-a*s);
+    ctx.quadraticCurveTo(cx+a*s*0.2, cy-a*s-18, (A.x+B.x)/2, (A.y+B.y)/2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(14,165,233,0.7)'; ctx.beginPath(); ctx.moveTo(cx+b*s*0.65, cy);
+    ctx.quadraticCurveTo(cx+b*s+18, cy-10, (B.x+Bp.x)/2-12, (B.y+Bp.y)/2+12); ctx.stroke(); ctx.restore();
+  }
+
+  ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(C.x, C.y); ctx.lineTo(B.x, B.y); ctx.closePath();
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2.8; ctx.stroke();
+  const rSz = Math.min(14, s*0.45); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(C.x, C.y-rSz, rSz, rSz);
+
+  ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = remain > 0.45 ? '#fff' : '#991b1b'; ctx.fillText(`a² = ${(a*a).toFixed(1)}`, sqAX+sqAS/2, sqAY+sqAS/2);
+  ctx.fillStyle = remain > 0.45 ? '#fff' : '#075985'; ctx.fillText(`b² = ${(b*b).toFixed(1)}`, sqBX+sqBS/2, sqBY+sqBS/2);
+  ctx.fillStyle = frac > 0.55 ? '#fff' : '#5b21b6'; ctx.fillText(`c² = ${(c*c).toFixed(1)}`, (A.x+Bp.x)/2, (A.y+Bp.y)/2);
+  ctx.font = 'bold 12px system-ui'; ctx.fillStyle = '#0f172a';
+  ctx.fillText(`a=${a}`, cx+16, (A.y+C.y)/2); ctx.fillText(`b=${b}`, (C.x+B.x)/2, cy-12); ctx.fillText(`c=${c.toFixed(2)}`, (A.x+B.x)/2-14, (A.y+B.y)/2+12);
+
+  document.getElementById('py-a-val').textContent = `${a} cm`;
+  document.getElementById('py-b-val').textContent = `${b} cm`;
+  document.getElementById('py-p-val').textContent = `${Math.round(pyP)}%`;
+  document.getElementById('py-area-a').textContent = `${(a*a*remain).toFixed(2)} / ${(a*a).toFixed(2)}`;
+  document.getElementById('py-area-b').textContent = `${(b*b*remain).toFixed(2)} / ${(b*b).toFixed(2)}`;
+  document.getElementById('py-area-filled').textContent = `${(c*c*frac).toFixed(2)} / ${(c*c).toFixed(2)}`;
+  document.getElementById('py-c-val').textContent = `${c.toFixed(2)} cm`;
+}
+function startPythagPour() {
+  if (pyAnimId) { cancelAnimationFrame(pyAnimId); pyAnimId = null; }
+  if (pyP >= 99.5) pyP = 0;
+  function step() { pyP = Math.min(100, pyP + 0.8); pyWavePhase += 0.16; document.getElementById('py-progress').value = pyP; drawPythagLab(); if (pyP < 100) pyAnimId = requestAnimationFrame(step); else pyAnimId = null; }
+  pyAnimId = requestAnimationFrame(step);
+}
+function resetPythagPour() { if (pyAnimId) { cancelAnimationFrame(pyAnimId); pyAnimId = null; } pyP = 0; document.getElementById('py-progress').value = 0; drawPythagLab(); }
+function setPythagPreset(a, b) { pyA = a; pyB = b; document.getElementById('py-a').value = a; document.getElementById('py-b').value = b; resetPythagPour(); }
+document.getElementById('py-a').addEventListener('input', e => { pyA = parseFloat(e.target.value); drawPythagLab(); });
+document.getElementById('py-b').addEventListener('input', e => { pyB = parseFloat(e.target.value); drawPythagLab(); });
+document.getElementById('py-progress').addEventListener('input', e => { if (pyAnimId) { cancelAnimationFrame(pyAnimId); pyAnimId = null; } pyP = parseFloat(e.target.value); pyWavePhase += 0.25; drawPythagLab(); });
+
+/* ============================================================================
+   3. TRIGONOMETRIC RATIOS DRAG, STRETCH & TYPE-IN LAB
+   ============================================================================ */
+const trigCanvas = document.getElementById('trig-canvas');
+let trigBaseOpp = 3.0, trigBaseAdj = 4.0, trigScale = 1.0, trigRefAngle = 'B', trigDragging = null;
+function getTrigDrawScale() { return Math.min(275 / Math.max(1, trigBaseOpp*trigScale), 460 / Math.max(1, trigBaseAdj*trigScale), 52); }
+function getTrigCoords() {
+  const oppLen = trigBaseOpp*trigScale, adjLen = trigBaseAdj*trigScale, pxPerUnit = getTrigDrawScale();
+  return { Cx: 95, Cy: 345, Ax: 95, Ay: 345 - oppLen*pxPerUnit, Bx: 95 + adjLen*pxPerUnit, By: 345, oppLen, adjLen, pxPerUnit };
+}
+function drawTrigLab(skipInputSync = false) {
+  if (!trigCanvas) return;
+  const W = 660, H = 420, ctx = setupCanvas(trigCanvas, W, H);
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1;
+  for (let x = 0; x <= W; x += 25) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += 25) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+  const { Cx, Cy, Ax, Ay, Bx, By, oppLen, adjLen } = getTrigCoords(), hypLen = Math.hypot(oppLen, adjLen);
+  ctx.beginPath(); ctx.moveTo(Ax, Ay); ctx.lineTo(Cx, Cy); ctx.lineTo(Bx, By); ctx.closePath(); ctx.fillStyle = 'rgba(239, 246, 255, 0.75)'; ctx.fill();
+  const verticalIsOpp = (trigRefAngle === 'B'), colAC = verticalIsOpp ? '#ef4444' : '#10b981', colBC = verticalIsOpp ? '#10b981' : '#ef4444';
+  ctx.strokeStyle = colAC; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(Ax, Ay); ctx.lineTo(Cx, Cy); ctx.stroke();
+  ctx.strokeStyle = colBC; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(Cx, Cy); ctx.lineTo(Bx, By); ctx.stroke();
+  ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(Ax, Ay); ctx.lineTo(Bx, By); ctx.stroke();
+  ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(Cx, Cy - 16, 16, 16);
+
+  const angB = Math.atan2(oppLen, adjLen), angA = Math.PI/2 - angB;
+  ctx.save(); ctx.strokeStyle = '#f59e0b'; ctx.fillStyle = 'rgba(245, 158, 11, 0.22)'; ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  if (trigRefAngle === 'B') { ctx.moveTo(Bx, By); ctx.arc(Bx, By, 38, Math.PI, Math.PI + angB, false); }
+  else { ctx.moveTo(Ax, Ay); ctx.arc(Ax, Ay, 38, Math.PI/2 - angA, Math.PI/2, false); }
+  ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+
+  ctx.font = 'bold 13px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = colAC; ctx.fillText(`${verticalIsOpp ? 'Opp' : 'Adj'}: ${oppLen.toFixed(2)}`, Cx - 48, (Ay + Cy)/2);
+  ctx.fillStyle = colBC; ctx.fillText(`${verticalIsOpp ? 'Adj' : 'Opp'}: ${adjLen.toFixed(2)}`, (Cx + Bx)/2, Cy + 25);
+  ctx.fillStyle = '#2563eb'; ctx.fillText(`Hyp: ${hypLen.toFixed(2)}`, (Ax + Bx)/2 + 48, (Ay + By)/2 - 10);
+
+  [[Cx,Cy,'C',false],[Ax,Ay,'A (drag)',true],[Bx,By,'B (drag)',true]].forEach(([x,y,lbl,drag])=>{
+    ctx.beginPath(); ctx.arc(x,y,drag?10:5,0,Math.PI*2); ctx.fillStyle=drag?'#2563eb':'#0f172a'; ctx.fill();
+    if(drag){ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();}
+    ctx.fillStyle='#0f172a'; ctx.font='bold 14px system-ui'; ctx.fillText(lbl, x+(lbl.startsWith('B')?24:-16), y+(lbl.startsWith('A')?-14:18));
+  });
+
+  const activeDeg = (trigRefAngle === 'B' ? angB : angA) * 180 / Math.PI;
+  ctx.fillStyle = '#b45309'; ctx.font = 'bold 13px system-ui';
+  if (trigRefAngle === 'B') ctx.fillText(`θ=${activeDeg.toFixed(1)}°`, Bx - 64, By - 14);
+  else ctx.fillText(`α=${activeDeg.toFixed(1)}°`, Ax + 36, Ay + 58);
+
+  const activeOpp = verticalIsOpp ? oppLen : adjLen, activeAdj = verticalIsOpp ? adjLen : oppLen, sym = trigRefAngle === 'B' ? 'θ' : 'α';
+  document.getElementById('trig-scale-val').textContent = `${trigScale.toFixed(2)}×`;
+  if (!skipInputSync) {
+    document.getElementById('in-trig-opp').value = activeOpp.toFixed(2);
+    document.getElementById('in-trig-adj').value = activeAdj.toFixed(2);
+    document.getElementById('in-trig-ang').value = activeDeg.toFixed(1);
+  }
+  document.getElementById('in-trig-hyp').value = hypLen.toFixed(2);
+  document.getElementById('trig-ratio-sin').innerHTML = `sin(${activeDeg.toFixed(1)}°) = ${activeOpp.toFixed(2)} / ${hypLen.toFixed(2)} = <strong>${(activeOpp/hypLen).toFixed(3)}</strong>`;
+  document.getElementById('trig-ratio-cos').innerHTML = `cos(${activeDeg.toFixed(1)}°) = ${activeAdj.toFixed(2)} / ${hypLen.toFixed(2)} = <strong>${(activeAdj/hypLen).toFixed(3)}</strong>`;
+  document.getElementById('trig-ratio-tan').innerHTML = `tan(${activeDeg.toFixed(1)}°) = ${activeOpp.toFixed(2)} / ${activeAdj.toFixed(2)} = <strong>${(activeOpp/activeAdj).toFixed(3)}</strong>`;
+  document.getElementById('trig-angle-toggle').textContent = `Reference Angle: ${sym} at ${trigRefAngle}`;
+}
+bindTouchCanvas(trigCanvas,
+  e => { const pos = getCanvasPos(trigCanvas, e, 660, 420), { Ax, Ay, Bx, By } = getTrigCoords(); if (Math.hypot(pos.x - Ax, pos.y - Ay) < 30) trigDragging = 'A'; else if (Math.hypot(pos.x - Bx, pos.y - By) < 30) trigDragging = 'B'; },
+  e => { if (!trigDragging) return; const pos = getCanvasPos(trigCanvas, e, 660, 420), { pxPerUnit } = getTrigCoords(); if (trigDragging === 'A') trigBaseOpp = Math.max(0.5, Math.max(55, Math.min(285, 345 - pos.y)) / (pxPerUnit * trigScale)); else if (trigDragging === 'B') trigBaseAdj = Math.max(0.5, Math.max(70, Math.min(480, pos.x - 95)) / (pxPerUnit * trigScale)); drawTrigLab(); },
+  () => { trigDragging = null; }
+);
+document.getElementById('in-trig-opp').addEventListener('input', e => { const v = parseFloat(e.target.value); if (isNaN(v) || v <= 0.2 || v > 30) return; if (trigRefAngle === 'B') trigBaseOpp = v / trigScale; else trigBaseAdj = v / trigScale; drawTrigLab(true); });
+document.getElementById('in-trig-adj').addEventListener('input', e => { const v = parseFloat(e.target.value); if (isNaN(v) || v <= 0.2 || v > 30) return; if (trigRefAngle === 'B') trigBaseAdj = v / trigScale; else trigBaseOpp = v / trigScale; drawTrigLab(true); });
+document.getElementById('in-trig-ang').addEventListener('input', e => {
+  const deg = parseFloat(e.target.value); if (isNaN(deg) || deg < 5 || deg > 85) return;
+  const rad = deg * Math.PI / 180;
+  if (trigRefAngle === 'B') trigBaseOpp = trigBaseAdj * Math.tan(rad); else trigBaseAdj = trigBaseOpp * Math.tan(rad);
+  drawTrigLab(true);
+  document.getElementById('in-trig-opp').value = ((trigRefAngle === 'B' ? trigBaseOpp : trigBaseAdj) * trigScale).toFixed(2);
+  document.getElementById('in-trig-adj').value = ((trigRefAngle === 'B' ? trigBaseAdj : trigBaseOpp) * trigScale).toFixed(2);
+});
+document.getElementById('trig-scale').addEventListener('input', e => { trigScale = parseFloat(e.target.value); drawTrigLab(); });
+function toggleTrigRefAngle() { trigRefAngle = (trigRefAngle === 'B') ? 'A' : 'B'; drawTrigLab(); }
+function resetTrigLab() { trigBaseOpp = 3; trigBaseAdj = 4; trigScale = 1; trigRefAngle = 'B'; document.getElementById('trig-scale').value = 1; drawTrigLab(); }
+
+/* ============================================================================
+   4. ANIMATED 5-MODEL CALCULATOR SIMULATOR (LESSON 4)
+   ============================================================================ */
+let calcModel = 'el501', calcOp = 'deg', calcStep = 0, calcAutoTimer = null;
+const CALC_MODELS = {
+  el501: { name: "Sharp EL-501X (1-Line Postfix)", note: "<strong>1-Line Display (No Preview!):</strong> Type the <em>angle FIRST</em>, then press <code>sin</code> / <code>cos</code> / <code>tan</code>!", bodyCol: "#1e293b", bezelCol: "#334155", shiftLabel: "2ndF", shiftCol: "#f97316", twoLine: false, hasSD: false },
+  el531: { name: "Sharp EL-531WBBL (2-Line D.A.L.)", note: "<strong>2-Line Direct Algebraic Logic:</strong> Type <code>tan</code> → <code>45</code> → <code>=</code> just as written!", bodyCol: "#0f172a", bezelCol: "#1d4ed8", shiftLabel: "2ndF", shiftCol: "#f97316", twoLine: true, hasSD: false },
+  ti30:  { name: "TI-30XIIS (2-Line)", note: "<strong>2-Line Display:</strong> Press <code>DRG</code> so <code>DEG</code> shows on screen. Uses <code>2nd</code> for <code>sin⁻¹</code>.", bodyCol: "#1e3a5f", bezelCol: "#94a3b8", shiftLabel: "2nd", shiftCol: "#38bdf8", twoLine: true, hasSD: false },
+  fx991: { name: "Casio fx-991ES (Natural)", note: "<strong>Natural Display:</strong> Shows <code>D</code> at top. Press <code>SHIFT</code> → <code>MODE</code> → <code>3</code> for Deg; use <code>S⇔D</code> for decimals.", bodyCol: "#334155", bezelCol: "#cbd5e1", shiftLabel: "SHIFT", shiftCol: "#eab308", twoLine: true, hasSD: true },
+  fx350: { name: "Casio fx-350ES (Natural)", note: "<strong>Natural-V.P.A.M. 2-Line:</strong> Look for <code>D</code> at top; press <code>S⇔D</code> to turn fractions/roots into decimals.", bodyCol: "#1e293b", bezelCol: "#0284c7", shiftLabel: "SHIFT", shiftCol: "#eab308", twoLine: true, hasSD: true }
+};
+function getCalcSteps(model, op) {
+  const m = CALC_MODELS[model], isCasio = model === 'fx991' || model === 'fx350', is1Line = !m.twoLine;
+  if (op === 'deg') return isCasio
+    ? [{key:'SHIFT',top:'        R',bot:'0',desc:'Press <strong>SHIFT</strong>.'},{key:'MODE',top:'1:MthIO 3:Deg',bot:'4:Rad  5:Gra',desc:'Press <strong>MODE (SETUP)</strong>.'},{key:'3',top:'        D',bot:'0',desc:'Press <strong>3</strong> for Deg. Confirm <strong>D</strong> shows!'}]
+    : [{key:'DRG',top:'RAD',bot:'0.',desc:'If screen shows RAD/GRAD, press <strong>DRG</strong>.'},{key:'DRG',top:'DEG',bot:'0.',desc:'Press <strong>DRG</strong> until <strong>DEG</strong> appears!'}];
+  if (op === 'tan45') return is1Line
+    ? [{key:'4',top:'DEG',bot:'4.',desc:'Type angle FIRST: <strong>4</strong>.'},{key:'5',top:'DEG',bot:'45.',desc:'Press <strong>5</strong>.'},{key:'tan',top:'DEG',bot:'1.',desc:'Press <strong>tan</strong> → shows <strong>1</strong>!'}]
+    : [{key:'tan',top:'tan(',bot:'',desc:'Press <strong>tan</strong>.'},{key:'4',top:'tan(4',bot:'',desc:'Press <strong>4</strong>.'},{key:'5',top:'tan(45',bot:'',desc:'Press <strong>5</strong>.'},{key:'=',top:'tan(45)',bot:'1',desc:'Press <strong>=</strong> → <strong>1</strong>!'}];
+  if (op === 'asin') return is1Line
+    ? [{key:'1',top:'DEG',bot:'1.',desc:'Press <strong>1</strong>.'},{key:'÷',top:'DEG',bot:'1.',desc:'Press <strong>÷</strong>.'},{key:'2',top:'DEG',bot:'2.',desc:'Press <strong>2</strong>.'},{key:'=',top:'DEG',bot:'0.5',desc:'Press <strong>=</strong> (shows 0.5).'},{key:'SHIFT',top:'DEG 2ndF',bot:'0.5',desc:'Press <strong>2ndF</strong>.'},{key:'sin',top:'DEG',bot:'30.',desc:'Press <strong>sin</strong> → <strong>30°</strong>!'}]
+    : [{key:'SHIFT',top:m.shiftLabel,bot:'',desc:`Press <strong>${m.shiftLabel}</strong>.`},{key:'sin',top:'sin⁻¹(',bot:'',desc:'Press <strong>sin</strong>.'},{key:'1',top:'sin⁻¹(1',bot:'',desc:'Press <strong>1</strong>.'},{key:'÷',top:'sin⁻¹(1÷',bot:'',desc:'Press <strong>÷</strong>.'},{key:'2',top:'sin⁻¹(1÷2',bot:'',desc:'Press <strong>2</strong>.'},{key:'=',top:'sin⁻¹(1÷2)',bot:'30',desc:'Press <strong>=</strong> → <strong>30°</strong>!'}];
+  return is1Line
+    ? [{key:'8',top:'DEG',bot:'8.',desc:'Press <strong>8</strong>.'},{key:'×',top:'DEG',bot:'8.',desc:'Press <strong>×</strong>.'},{key:'2',top:'DEG',bot:'2.',desc:'Type angle FIRST: <strong>2</strong>.'},{key:'4',top:'DEG',bot:'24.',desc:'Press <strong>4</strong>.'},{key:'cos',top:'DEG',bot:'0.913545',desc:'Press <strong>cos</strong>.'},{key:'=',top:'DEG',bot:'7.30836',desc:'Press <strong>=</strong> → <strong>7.31 cm</strong>!'}]
+    : [{key:'8',top:'8',bot:'',desc:'Press <strong>8</strong>.'},{key:'×',top:'8×',bot:'',desc:'Press <strong>×</strong>.'},{key:'cos',top:'8×cos(',bot:'',desc:'Press <strong>cos</strong>.'},{key:'2',top:'8×cos(2',bot:'',desc:'Press <strong>2</strong>.'},{key:'4',top:'8×cos(24',bot:'',desc:'Press <strong>4</strong>.'},{key:'=',top:'8×cos(24)',bot:'7.30836',desc:'Press <strong>=</strong> → <strong>7.31 cm</strong>!'}];
+}
+function renderCalculatorSim() {
+  const m = CALC_MODELS[calcModel], steps = getCalcSteps(calcModel, calcOp);
+  if (calcStep >= steps.length) calcStep = steps.length - 1;
+  const cur = steps[calcStep];
+  document.getElementById('calc-model-note').innerHTML = `<strong>${m.name}</strong><br/>${m.note}`;
+  document.getElementById('calc-step-list').innerHTML = steps.map((s, idx) =>
+    `<div class="step-item visible ${idx === calcStep ? 'current' : ''}" style="cursor:pointer; margin-bottom:0.35rem; padding:0.45rem 0.7rem; font-size:0.86rem;" onclick="calcStep=${idx}; renderCalculatorSim();"><strong>Step ${idx + 1} [${s.key === 'SHIFT' ? m.shiftLabel : s.key === 'MODE' && !m.hasSD ? 'DRG' : s.key}]:</strong> ${s.desc}</div>`).join('');
+  const activeKey = cur.key;
+  const keyRect = (id, x, y, w, h, label, bg, fg = '#fff', sub = '') => {
+    const isHit = activeKey === id;
+    return `<g>${sub ? `<text x="${x+w/2}" y="${y-3}" font-size="7.5" font-weight="bold" fill="${m.shiftCol}" text-anchor="middle">${sub}</text>` : ''}<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${bg}" stroke="${isHit ? '#ef4444' : '#0f172a'}" stroke-width="${isHit ? 3 : 1}" class="${isHit ? 'key-pulse' : ''}"/><text x="${x+w/2}" y="${y+h/2+3.5}" font-size="10.5" font-weight="bold" fill="${fg}" text-anchor="middle">${label}</text></g>`;
+  };
+  const screenHTML = m.twoLine
+    ? `<rect x="24" y="34" width="192" height="50" rx="5" fill="#d9ead3" stroke="#334155" stroke-width="2"/><text x="32" y="52" font-family="monospace" font-size="12" font-weight="bold" fill="#1e293b">${cur.top}</text><text x="208" y="75" font-family="monospace" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="end">${cur.bot}</text>`
+    : `<rect x="24" y="38" width="192" height="44" rx="5" fill="#d9ead3" stroke="#334155" stroke-width="2"/><text x="32" y="51" font-family="monospace" font-size="9.5" font-weight="bold" fill="#334155">${cur.top}</text><text x="208" y="74" font-family="monospace" font-size="17" font-weight="bold" fill="#0f172a" text-anchor="end">${cur.bot}</text>`;
+  const modeKey = (calcModel === 'fx991' || calcModel === 'fx350') ? 'MODE' : 'DRG';
+  document.getElementById('calc-svg-holder').innerHTML = `<svg viewBox="0 0 240 365" width="230"><rect x="8" y="6" width="224" height="352" rx="16" fill="${m.bodyCol}" stroke="${m.bezelCol}" stroke-width="4"/><text x="120" y="24" font-size="10" font-weight="bold" fill="#e2e8f0" text-anchor="middle">${m.name.split('(')[0].trim()}</text>${screenHTML}${keyRect('SHIFT',24,102,42,24,m.shiftLabel,m.shiftCol,'#0f172a')}${keyRect(modeKey,74,102,42,24,modeKey,'#475569','#fff',m.hasSD?'SETUP':'')}${m.hasSD?keyRect('SD',124,102,42,24,'S⇔D','#475569'):keyRect('(',124,102,42,24,'(','#475569')}${keyRect(')',174,102,42,24,')','#475569')}${keyRect('sin',24,142,58,26,'sin','#334155','#fff','sin⁻¹')}${keyRect('cos',91,142,58,26,'cos','#334155','#fff','cos⁻¹')}${keyRect('tan',158,142,58,26,'tan','#334155','#fff','tan⁻¹')}${keyRect('7',24,182,42,28,'7','#e2e8f0','#0f172a')}${keyRect('8',74,182,42,28,'8','#e2e8f0','#0f172a')}${keyRect('9',124,182,42,28,'9','#e2e8f0','#0f172a')}${keyRect('÷',174,182,42,28,'÷','#0284c7')}${keyRect('4',24,220,42,28,'4','#e2e8f0','#0f172a')}${keyRect('5',74,220,42,28,'5','#e2e8f0','#0f172a')}${keyRect('6',124,220,42,28,'6','#e2e8f0','#0f172a')}${keyRect('×',174,220,42,28,'×','#0284c7')}${keyRect('1',24,258,42,28,'1','#e2e8f0','#0f172a')}${keyRect('2',74,258,42,28,'2','#e2e8f0','#0f172a')}${keyRect('3',124,258,42,28,'3','#e2e8f0','#0f172a')}${keyRect('-',174,258,42,28,'−','#0284c7')}${keyRect('0',24,296,42,28,'0','#e2e8f0','#0f172a')}${keyRect('.',74,296,42,28,'.','#e2e8f0','#0f172a')}${keyRect('+',124,296,42,28,'+','#0284c7')}${keyRect('=',174,296,42,28,'=','#10b981')}</svg>`;
+}
+function setCalcModel(m, btn) { calcModel = m; calcStep = 0; stopCalcAuto(); document.querySelectorAll('#calc-model-tabs button').forEach(b=>b.className='btn secondary'); btn.className='btn active-tab'; renderCalculatorSim(); }
+function setCalcOp(op, btn) { calcOp = op; calcStep = 0; stopCalcAuto(); document.querySelectorAll('#calc-op-tabs button').forEach(b=>b.className='btn secondary'); btn.className='btn active-tab'; renderCalculatorSim(); }
+function nextCalcStep() { const max = getCalcSteps(calcModel, calcOp).length - 1; if (calcStep < max) { calcStep++; renderCalculatorSim(); } }
+function prevCalcStep() { if (calcStep > 0) { calcStep--; renderCalculatorSim(); } }
+function resetCalcStep() { stopCalcAuto(); calcStep = 0; renderCalculatorSim(); }
+function stopCalcAuto() { if (calcAutoTimer) { clearInterval(calcAutoTimer); calcAutoTimer = null; } }
+function playCalcAuto() { stopCalcAuto(); calcStep = 0; renderCalculatorSim(); calcAutoTimer = setInterval(() => { const max = getCalcSteps(calcModel, calcOp).length - 1; if (calcStep < max) { calcStep++; renderCalculatorSim(); } else stopCalcAuto(); }, 1150); }
+
+/* ============================================================================
+   5. GUIDED ELEVATION & DEPRESSION STEPPERS
+   ============================================================================ */
+const GUIDES = [
+  {
+    problem: "A man stands on top of a 160 m vertical cliff. His angle of depression to a boat at sea is 28°. Find the horizontal distance BC from the cliff base to the boat (to 1 d.p.).",
+    svg: `<svg viewBox="0 0 320 220" width="300"><rect x="0" y="0" width="320" height="180" fill="#f0f9ff" rx="8"/><rect x="0" y="180" width="320" height="40" fill="#bae6fd"/><polygon points="10,220 10,48 60,48 60,180 72,220" fill="#a8a29e" stroke="#57534e" stroke-width="2"/><circle cx="52" cy="36" r="5" fill="#1e293b"/><line x1="52" y1="41" x2="52" y2="48" stroke="#1e293b" stroke-width="2.5"/><polygon points="246,180 284,180 276,192 254,192" fill="#92400e"/><polygon points="265,150 265,178 282,178" fill="#fff" stroke="#334155" stroke-width="1.5"/><line x1="60" y1="48" x2="275" y2="48" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/><polygon points="60,48 60,180 265,180" fill="rgba(37,99,235,0.12)" stroke="#1d4ed8" stroke-width="2.2"/><rect x="60" y="165" width="15" height="15" fill="none" stroke="#1d4ed8" stroke-width="2"/><path d="M 105,48 A 45,45 0 0,1 98,70" fill="none" stroke="#dc2626" stroke-width="2.2"/><text x="114" y="65" font-size="12" font-weight="bold" fill="#dc2626">28°</text><path d="M 220,180 A 45,45 0 0,1 227,158" fill="none" stroke="#059669" stroke-width="2.2"/><text x="193" y="172" font-size="12" font-weight="bold" fill="#059669">28°</text><text x="64" y="34" font-size="11" font-weight="bold">A (Man)</text><text x="48" y="198" font-size="11" font-weight="bold">B</text><text x="260" y="206" font-size="11" font-weight="bold">C (Boat)</text><text x="16" y="120" font-size="12" font-weight="bold" fill="#fff">160 m</text><text x="145" y="198" font-size="12" font-weight="bold" fill="#1d4ed8">x m</text></svg>`,
+    steps: [
+      "<strong>Step 1 — Horizontal Eye Level:</strong> Mark the angle of depression <strong>28°</strong> downward from the dashed horizontal line at A.",
+      "<strong>Step 2 — Alternate (Z) Angles:</strong> Parallel horizontals make the angle of elevation at C equal <strong>28°</strong>.",
+      "<strong>Step 3 — Ratio:</strong> tan 28° = Opp / Adj = 160 / x.",
+      "<strong>Step 4 — Solve:</strong> x = 160 / tan(28°) = <strong>300.9 m</strong> (1 d.p.)."
+    ]
+  },
+  {
+    problem: "A girl 1.6 m tall stands on level ground 2.0 m from a tree and looks at the top at an angle of elevation of 50°. Find the total height of the tree (to 1 d.p.).",
+    svg: `<svg viewBox="0 0 320 230" width="300"><rect x="0" y="0" width="320" height="200" fill="#f0f9ff" rx="8"/><rect x="0" y="200" width="320" height="30" fill="#bbf7d0"/><circle cx="65" cy="138" r="7" fill="#1e293b"/><polygon points="65,146 55,180 75,180" fill="#ec4899"/><line x1="61" y1="180" x2="61" y2="200" stroke="#1e293b" stroke-width="2.5"/><line x1="69" y1="180" x2="69" y2="200" stroke="#1e293b" stroke-width="2.5"/><rect x="236" y="100" width="16" height="100" fill="#78350f"/><circle cx="244" cy="70" r="36" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="222" cy="84" r="22" fill="#16a34a"/><circle cx="266" cy="84" r="22" fill="#16a34a"/><line x1="65" y1="138" x2="244" y2="138" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,4"/><polygon points="65,138 244,138 244,34" fill="rgba(37,99,235,0.12)" stroke="#1d4ed8" stroke-width="2.2"/><rect x="231" y="125" width="13" height="13" fill="none" stroke="#1d4ed8" stroke-width="1.8"/><text x="104" y="131" font-size="12" font-weight="bold" fill="#dc2626">50°</text><text x="142" y="154" font-size="12" font-weight="bold">2.0 m</text><text x="256" y="90" font-size="12" font-weight="bold" fill="#1d4ed8">h</text><text x="256" y="175" font-size="12" font-weight="bold" fill="#78350f">1.6 m</text><text x="24" y="175" font-size="11" font-weight="bold">1.6 m</text></svg>`,
+    steps: [
+      "<strong>Step 1 — Eye Level:</strong> The triangle starts 1.6 m above the ground at the girl's eyes.",
+      "<strong>Step 2 — Upper Height (h):</strong> h = 2.0 × tan(50°) = <strong>2.384 m</strong>.",
+      "<strong>Step 3 — Add Eye Height:</strong> Total = 2.384 + 1.6 = 3.984 m.",
+      "<strong>Step 4 — Round:</strong> <strong>4.0 m</strong> (to 1 d.p.)."
+    ]
+  },
+  {
+    problem: "A building and a skyscraper sit 10 m apart. From the building top, elevation to the skyscraper top is 70° and depression to its base is 30°. Find the skyscraper height (to 1 d.p.).",
+    svg: `<svg viewBox="0 0 320 250" width="300"><rect x="0" y="0" width="320" height="225" fill="#f0f9ff" rx="8"/><rect x="0" y="225" width="320" height="25" fill="#cbd5e1"/><rect x="38" y="155" width="44" height="70" fill="#64748b" stroke="#334155" stroke-width="2"/><rect x="46" y="165" width="10" height="10" fill="#fef08a"/><rect x="64" y="165" width="10" height="10" fill="#fef08a"/><rect x="46" y="185" width="10" height="10" fill="#fef08a"/><rect x="64" y="185" width="10" height="10" fill="#fef08a"/><rect x="46" y="205" width="10" height="10" fill="#fef08a"/><rect x="64" y="205" width="10" height="10" fill="#fef08a"/><rect x="220" y="28" width="56" height="197" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/><rect x="228" y="38" width="12" height="14" fill="#bae6fd"/><rect x="250" y="38" width="12" height="14" fill="#bae6fd"/><rect x="228" y="60" width="12" height="14" fill="#bae6fd"/><rect x="250" y="60" width="12" height="14" fill="#bae6fd"/><rect x="228" y="82" width="12" height="14" fill="#bae6fd"/><rect x="250" y="82" width="12" height="14" fill="#bae6fd"/><rect x="228" y="104" width="12" height="14" fill="#bae6fd"/><rect x="250" y="104" width="12" height="14" fill="#bae6fd"/><rect x="228" y="126" width="12" height="14" fill="#bae6fd"/><rect x="250" y="126" width="12" height="14" fill="#bae6fd"/><rect x="228" y="148" width="12" height="14" fill="#bae6fd"/><rect x="250" y="148" width="12" height="14" fill="#bae6fd"/><rect x="228" y="170" width="12" height="14" fill="#bae6fd"/><rect x="250" y="170" width="12" height="14" fill="#bae6fd"/><rect x="228" y="192" width="12" height="14" fill="#bae6fd"/><rect x="250" y="192" width="12" height="14" fill="#bae6fd"/><line x1="82" y1="155" x2="220" y2="155" stroke="#0f172a" stroke-width="2" stroke-dasharray="5,4"/><line x1="82" y1="155" x2="220" y2="28" stroke="#2563eb" stroke-width="2.4"/><line x1="82" y1="155" x2="220" y2="225" stroke="#dc2626" stroke-width="2.4"/><text x="122" y="144" font-size="12" font-weight="bold" fill="#2563eb">70°</text><text x="122" y="173" font-size="12" font-weight="bold" fill="#dc2626">30°</text><text x="138" y="242" font-size="12" font-weight="bold">10 m</text><text x="282" y="95" font-size="12" font-weight="bold" fill="#2563eb">h₁</text><text x="282" y="195" font-size="12" font-weight="bold" fill="#dc2626">h₂</text></svg>`,
+    steps: [
+      "<strong>Step 1 — Split at Eye Level:</strong> Two right triangles share the 10 m horizontal bridge.",
+      "<strong>Step 2 — Top Δ:</strong> h₁ = 10 × tan(70°) = <strong>27.475 m</strong>.",
+      "<strong>Step 3 — Bottom Δ:</strong> h₂ = 10 × tan(30°) = <strong>5.774 m</strong>.",
+      "<strong>Step 4 — Total:</strong> 27.475 + 5.774 = <strong>33.2 m</strong>."
+    ]
+  }
+];
+let currentGuideIdx = 0, currentGuideStep = 1;
+function renderGuide() {
+  const g = GUIDES[currentGuideIdx];
+  document.getElementById('guide-svg-box').innerHTML = g.svg;
+  document.getElementById('guide-problem-text').textContent = g.problem;
+  document.getElementById('guide-steps-container').innerHTML = g.steps.map((txt, idx) =>
+    `<div class="${idx < currentGuideStep ? (idx === currentGuideStep - 1 ? 'step-item visible current' : 'step-item visible') : 'step-item'}">${txt}</div>`).join('');
+  const btn = document.getElementById('guide-next-btn');
+  btn.disabled = currentGuideStep >= g.steps.length;
+  btn.textContent = currentGuideStep >= g.steps.length ? 'All Steps Revealed ✓' : 'Reveal Next Step →';
+}
+function selectGuide(idx) { currentGuideIdx = idx; currentGuideStep = 1; [0,1,2].forEach(i=>document.getElementById('guide-tab-'+i).className=i===idx?'btn active-tab':'btn secondary'); renderGuide(); }
+function nextGuideStep() { if (currentGuideStep < GUIDES[currentGuideIdx].steps.length) { currentGuideStep++; renderGuide(); } }
+function resetGuideSteps() { currentGuideStep = 1; renderGuide(); }
+
+/* ============================================================================
+   6. PRE-BEARINGS ANGLE PROPERTIES LAB
+   ============================================================================ */
+const angCanvas = document.getElementById('angles-canvas');
+let angMode = 'point', pointRays = [55, 165, 285], lineRayDeg = 52, parBx = 460, parBy = 265;
+let parShowCo = true, parShowAlt = false, parShowCorr = false, angDragTarget = null;
+
+function setAngleLabMode(mode) { angMode = mode; ['point','line','parallel'].forEach(m => document.getElementById('ang-tab-'+m).className = m===mode ? 'btn active-tab' : 'btn secondary'); renderAngleControls(); drawAngleLab(); }
+function renderAngleControls() {
+  const box = document.getElementById('angles-controls');
+  if (angMode === 'point') box.innerHTML = `<p style="margin-top:0;font-size:0.88rem;">Drag the ray handles or move sliders—the sum stays <strong>360°</strong>.</p><div class="control-row"><label><span>Ray 1</span><span id="ap-r1">${pointRays[0]}°</span></label><input type="range" min="15" max="140" value="${pointRays[0]}" oninput="pointRays[0]=+this.value;drawAngleLab();document.getElementById('ap-r1').textContent=this.value+'°'"/></div><div class="control-row"><label><span>Ray 2</span><span id="ap-r2">${pointRays[1]}°</span></label><input type="range" min="145" max="245" value="${pointRays[1]}" oninput="pointRays[1]=+this.value;drawAngleLab();document.getElementById('ap-r2').textContent=this.value+'°'"/></div><div class="control-row"><label><span>Ray 3</span><span id="ap-r3">${pointRays[2]}°</span></label><input type="range" min="250" max="345" value="${pointRays[2]}" oninput="pointRays[2]=+this.value;drawAngleLab();document.getElementById('ap-r3').textContent=this.value+'°'"/></div><div id="ang-live-summary" class="callout success" style="margin-bottom:0;"></div>`;
+  else if (angMode === 'line') box.innerHTML = `<p style="margin-top:0;font-size:0.88rem;">Drag or slide—adjacent angles on a straight line always total <strong>180°</strong>.</p><div class="control-row"><label><span>Angle a°</span><span id="al-val">${lineRayDeg}°</span></label><input type="range" min="10" max="170" value="${lineRayDeg}" oninput="lineRayDeg=+this.value;drawAngleLab();document.getElementById('al-val').textContent=this.value+'°'"/></div><div id="ang-live-summary" class="callout success" style="margin-bottom:0;"></div>`;
+  else box.innerHTML = `<p style="margin-top:0;font-size:0.88rem;">Drag point <strong>B</strong> on the right! Toggle rules on parallel North lines:</p><div class="btn-row"><button class="btn ${parShowCo?'active-tab':'secondary'}" onclick="parShowCo=!parShowCo;renderAngleControls();drawAngleLab();">Co-interior (180°)</button><button class="btn ${parShowAlt?'active-tab':'secondary'}" onclick="parShowAlt=!parShowAlt;renderAngleControls();drawAngleLab();">Alternate (=)</button><button class="btn ${parShowCorr?'active-tab':'secondary'}" onclick="parShowCorr=!parShowCorr;renderAngleControls();drawAngleLab();">Corresponding (=)</button></div><div id="ang-live-summary" class="callout" style="margin-bottom:0;"></div>`;
+}
+function drawAngleSector(ctx, cx, cy, r, sDeg, eDeg, fill, stroke, label) {
+  const sRad = (sDeg-90)*Math.PI/180, eRad = (eDeg-90)*Math.PI/180;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,r,sRad,eRad,false); ctx.closePath();
+  ctx.fillStyle=fill; ctx.fill(); ctx.strokeStyle=stroke; ctx.lineWidth=2; ctx.stroke();
+  const midRad = ((sDeg+eDeg)/2-90)*Math.PI/180;
+  ctx.fillStyle='#0f172a'; ctx.font='bold 13px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(label, cx+Math.cos(midRad)*(r*0.65), cy+Math.sin(midRad)*(r*0.65));
+}
+function drawAngleLab() {
+  if (!angCanvas) return;
+  const W = 660, H = 410, ctx = setupCanvas(angCanvas, W, H);
+  ctx.clearRect(0,0,W,H);
+  if (angMode === 'point') {
+    const cx = W/2, cy = H/2, R = 145, angles = [0, ...pointRays, 360], diffs = [];
+    const colors = [['rgba(59,130,246,0.2)','#2563eb'],['rgba(16,185,129,0.2)','#059669'],['rgba(245,158,11,0.2)','#d97706'],['rgba(139,92,246,0.2)','#7c3aed']];
+    for (let i=0;i<4;i++) { const d=angles[i+1]-angles[i]; diffs.push(d); drawAngleSector(ctx,cx,cy,85,angles[i],angles[i+1],colors[i][0],colors[i][1],`${d}°`); }
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,cy-R-15); ctx.stroke();
+    ctx.fillStyle='#0f172a'; ctx.font='bold 13px system-ui'; ctx.fillText('N (0°)', cx, cy-R-26);
+    pointRays.forEach((deg, idx) => { const rad=(deg-90)*Math.PI/180, hx=cx+Math.cos(rad)*R, hy=cy+Math.sin(rad)*R; ctx.strokeStyle=colors[idx+1][1]; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(hx,hy); ctx.stroke(); ctx.beginPath(); ctx.arc(hx,hy,9,0,Math.PI*2); ctx.fillStyle=colors[idx+1][1]; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); });
+    const el = document.getElementById('ang-live-summary'); if (el) el.innerHTML = `<strong>Sum Check:</strong> ${diffs.join('° + ')}° = <strong>${diffs.reduce((a,b)=>a+b,0)}°</strong>`;
+  } else if (angMode === 'line') {
+    const cx=W/2, cy=260, R=165, a=lineRayDeg, b=180-a;
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx-230,cy); ctx.lineTo(cx+230,cy); ctx.stroke();
+    drawAngleSector(ctx,cx,cy,95,270,270+a,'rgba(37,99,235,0.22)','#2563eb',`a = ${a}°`);
+    drawAngleSector(ctx,cx,cy,95,270+a,450,'rgba(16,185,129,0.22)','#059669',`b = ${b}°`);
+    const rad=(270+a-90)*Math.PI/180, hx=cx+Math.cos(rad)*R, hy=cy+Math.sin(rad)*R;
+    ctx.strokeStyle='#dc2626'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(hx,hy); ctx.stroke();
+    ctx.beginPath(); ctx.arc(hx,hy,9,0,Math.PI*2); ctx.fillStyle='#dc2626'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+    const el = document.getElementById('ang-live-summary'); if (el) el.innerHTML = `<strong>Straight Line Rule:</strong> ${a}° + ${b}° = <strong>180°</strong>`;
+  } else {
+    const ax=200, ay=190, bx=parBx, by=parBy;
+    [[ax,ay,'N₁'],[bx,by,'N₂']].forEach(([x,y,lbl])=>{ ctx.strokeStyle='#475569'; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(x,35); ctx.lineTo(x,375); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(x-6,46); ctx.lineTo(x,33); ctx.lineTo(x+6,46); ctx.stroke(); ctx.fillStyle='#0f172a'; ctx.font='bold 13px system-ui'; ctx.textAlign='center'; ctx.fillText(lbl,x,20); });
+    const dx=bx-ax, dy=by-ay, angAB=(Math.atan2(dy,dx)*180/Math.PI+90+360)%360, coInt=180-angAB;
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.8; ctx.beginPath(); ctx.moveTo(ax-dx*0.45,ay-dy*0.45); ctx.lineTo(bx+dx*0.45,by+dy*0.45); ctx.stroke();
+    if (parShowCo) { drawAngleSector(ctx,ax,ay,52,0,angAB,'rgba(239,68,68,0.22)','#dc2626',`${angAB.toFixed(0)}°`); drawAngleSector(ctx,bx,by,52,180+angAB,360,'rgba(14,165,233,0.22)','#0284c7',`${coInt.toFixed(0)}°`); }
+    if (parShowAlt) { drawAngleSector(ctx,ax,ay,66,0,angAB,'rgba(139,92,246,0.18)','#7c3aed',`${angAB.toFixed(0)}°`); drawAngleSector(ctx,bx,by,66,180,180+angAB,'rgba(139,92,246,0.18)','#7c3aed',`${angAB.toFixed(0)}°`); }
+    if (parShowCorr) { drawAngleSector(ctx,ax,ay,78,0,angAB,'rgba(16,185,129,0.18)','#059669',`${angAB.toFixed(0)}°`); drawAngleSector(ctx,bx,by,78,0,angAB,'rgba(16,185,129,0.18)','#059669',`${angAB.toFixed(0)}°`); }
+    ctx.beginPath(); ctx.arc(ax,ay,6,0,Math.PI*2); ctx.fillStyle='#0f172a'; ctx.fill(); ctx.fillText('A', ax-16, ay+4);
+    ctx.beginPath(); ctx.arc(bx,by,9,0,Math.PI*2); ctx.fillStyle='#2563eb'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); ctx.fillStyle='#0f172a'; ctx.fillText('B (drag)', bx+32, by+4);
+    const el = document.getElementById('ang-live-summary'); if (el) el.innerHTML = `<strong>Parallel North Lines:</strong> Bearing at A = <strong>${angAB.toFixed(0)}°</strong> | Co-interior at B = <strong>${coInt.toFixed(0)}°</strong>`;
+  }
+}
+bindTouchCanvas(angCanvas,
+  e => {
+    const pos = getCanvasPos(angCanvas, e, 660, 410);
+    if (angMode === 'parallel' && Math.hypot(pos.x - parBx, pos.y - parBy) < 30) angDragTarget = 'parB';
+    else if (angMode === 'point') pointRays.forEach((deg, idx) => { const r=(deg-90)*Math.PI/180; if (Math.hypot(pos.x-(330+Math.cos(r)*145), pos.y-(205+Math.sin(r)*145))<28) angDragTarget='ray'+idx; });
+    else if (angMode === 'line') { const r=(270+lineRayDeg-90)*Math.PI/180; if (Math.hypot(pos.x-(330+Math.cos(r)*165), pos.y-(260+Math.sin(r)*165))<30) angDragTarget='line'; }
+  },
+  e => {
+    if (!angDragTarget) return;
+    const pos = getCanvasPos(angCanvas, e, 660, 410);
+    if (angDragTarget === 'parB') { parBx = Math.max(270, Math.min(590, pos.x)); parBy = Math.max(85, Math.min(340, pos.y)); }
+    else if (angDragTarget === 'line') lineRayDeg = Math.max(10, Math.min(170, Math.round(180 + Math.atan2(pos.y-260, pos.x-330)*180/Math.PI)));
+    else if (angDragTarget.startsWith('ray')) { const idx = parseInt(angDragTarget.replace('ray','')); const deg = Math.round((Math.atan2(pos.y-205, pos.x-330)*180/Math.PI + 90 + 360) % 360); pointRays[idx] = Math.max(idx===0?15:pointRays[idx-1]+15, Math.min(idx===2?345:pointRays[idx+1]-15, deg)); }
+    drawAngleLab();
+  },
+  () => { angDragTarget = null; }
+);
+
+/* ============================================================================
+   7. BEARING BUILDER + INTEGRATED DRAWING STUDIO (UNDO + STEP FILTER)
+   ============================================================================ */
+const bearCanvas = document.getElementById('bearing-canvas');
+let bearMode = 'single', bearSingleDeg = 60, bearSingleDist = 145, bearDragging = false;
+let bearJourneyDeg = 125, bearLeg1 = 4, bearLeg2 = 3, bearTurnDir = -1, l7DrawFilter = 'mix';
+
+function pad3(num) { const n = Math.round(num) % 360; return String(n < 0 ? n + 360 : n).padStart(3, '0') + '°'; }
+function getOctantIndex(deg) { return Math.floor((((deg % 360) + 360) % 360) / 45); }
+function getOctantLabel(i) { return ['000°–045° (N to NE)','045°–090° (NE to E)','090°–135° (E to SE)','135°–180° (SE to S)','180°–225° (S to SW)','225°–270° (SW to W)','270°–315° (W to NW)','315°–360° (NW to N)'][i] || ''; }
+function calcBearingDeg(x1, y1, x2, y2) { let d = Math.atan2(x2 - x1, -(y2 - y1)) * 180 / Math.PI; return d < 0 ? d + 360 : d; }
+function shortestAngDiff(a, b) { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; }
+
+function setBearingMode(m) {
+  bearMode = m;
+  ['single','right','draw'].forEach(k => document.getElementById('bear-tab-'+k).className = (m===k) ? 'btn active-tab' : 'btn secondary');
+  document.getElementById('bearing-explore-wrap').style.display = (m === 'draw') ? 'none' : 'grid';
+  document.getElementById('bearing-draw-studio-wrap').style.display = (m === 'draw') ? 'block' : 'none';
+  if (m === 'draw') initLesson7DrawStudio(); else { renderBearingControls(); drawBearingLab(); }
+}
+function setL7DrawFilter(type) { l7DrawFilter = type; initLesson7DrawStudio(); }
+function renderBearingControls() {
+  const box = document.getElementById('bearing-controls');
+  if (bearMode === 'single') box.innerHTML = `<p style="margin-top:0;font-size:0.88rem;">Drag <strong>B</strong> around <strong>A</strong> (or slide) to inspect back-bearings.</p><div class="control-row"><label><span>Bearing of B from A</span><span id="br-s-lbl">${pad3(bearSingleDeg)}</span></label><input type="range" id="br-s-slider" min="0" max="359" value="${bearSingleDeg}" oninput="bearSingleDeg=+this.value;drawBearingLab();"/></div><div class="btn-row"><button class="btn secondary" onclick="bearSingleDeg=35;drawBearingLab();">035°</button><button class="btn secondary" onclick="bearSingleDeg=125;drawBearingLab();">125°</button><button class="btn secondary" onclick="bearSingleDeg=230;drawBearingLab();">230°</button><button class="btn secondary" onclick="bearSingleDeg=315;drawBearingLab();">315°</button></div><div id="bear-readout" class="callout" style="margin-bottom:0;"></div>`;
+  else box.innerHTML = `<p style="margin-top:0;font-size:0.88rem;">Leg BC always turns <strong>90°</strong> from AB, forming a right-angled triangle.</p><div class="control-row"><label><span>Leg 1 (A → B)</span><span id="br-j1-lbl">${pad3(bearJourneyDeg)}</span></label><input type="range" min="0" max="359" value="${bearJourneyDeg}" oninput="bearJourneyDeg=+this.value;drawBearingLab();"/></div><div class="control-row"><label><span>Distance AB</span><span id="br-d1-lbl">${bearLeg1} km</span></label><input type="range" min="2" max="10" step="0.5" value="${bearLeg1}" oninput="bearLeg1=+this.value;drawBearingLab();"/></div><div class="control-row"><label><span>Distance BC</span><span id="br-d2-lbl">${bearLeg2} km</span></label><input type="range" min="2" max="10" step="0.5" value="${bearLeg2}" oninput="bearLeg2=+this.value;drawBearingLab();"/></div><div class="btn-row"><button class="btn ${bearTurnDir===-1?'active-tab':'secondary'}" onclick="bearTurnDir=-1;renderBearingControls();drawBearingLab();">Left 90°</button><button class="btn ${bearTurnDir===1?'active-tab':'secondary'}" onclick="bearTurnDir=1;renderBearingControls();drawBearingLab();">Right 90°</button></div><div id="bear-readout" class="callout success" style="margin-bottom:0;font-size:0.86rem;"></div>`;
+}
+function drawNorthArrow(ctx, x, y, len, label) { ctx.save(); ctx.strokeStyle='#475569'; ctx.lineWidth=1.8; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y-len); ctx.stroke(); ctx.setLineDash([]); ctx.beginPath(); ctx.moveTo(x-4.5,y-len+8); ctx.lineTo(x,y-len); ctx.lineTo(x+4.5,y-len+8); ctx.stroke(); ctx.fillStyle='#334155'; ctx.font='bold 12px system-ui'; ctx.textAlign='center'; ctx.fillText(label||'N',x,y-len-9); ctx.restore(); }
+function drawClockwiseArc(ctx, x, y, r, deg, color, label) { ctx.save(); const endRad=(deg-90)*Math.PI/180; ctx.beginPath(); ctx.moveTo(x,y); ctx.arc(x,y,r,-Math.PI/2,endRad,false); ctx.closePath(); ctx.fillStyle=color.replace('1)','0.16)'); ctx.fill(); ctx.beginPath(); ctx.arc(x,y,r,-Math.PI/2,endRad,false); ctx.strokeStyle=color; ctx.lineWidth=2.4; ctx.stroke(); if (label) { const mid=((deg/2)-90)*Math.PI/180; ctx.fillStyle=color; ctx.font='bold 12px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(label, x+Math.cos(mid)*(r+18), y+Math.sin(mid)*(r+18)); } ctx.restore(); }
+function drawPointTag(ctx, text, x, y, align) { ctx.save(); ctx.font='bold 13.5px system-ui'; ctx.textAlign=align||'center'; ctx.textBaseline='middle'; ctx.lineWidth=4; ctx.strokeStyle='rgba(255,255,255,0.92)'; ctx.strokeText(text,x,y); ctx.fillStyle='#0f172a'; ctx.fillText(text,x,y); ctx.restore(); }
+
+function drawBearingLab() {
+  if (!bearCanvas || bearMode === 'draw') return;
+  const W = 660, H = 440, ctx = setupCanvas(bearCanvas, W, H);
+  ctx.clearRect(0, 0, W, H);
+  if (bearMode === 'single') {
+    const ax=W/2, ay=H/2+10, rad=(bearSingleDeg-90)*Math.PI/180, bx=ax+Math.cos(rad)*bearSingleDist, by=ay+Math.sin(rad)*bearSingleDist, backDeg=(bearSingleDeg+180)%360;
+    drawNorthArrow(ctx,ax,ay,88,'N'); drawNorthArrow(ctx,bx,by,72,'N');
+    ctx.strokeStyle='#0f172a'; ctx.lineWidth=2.8; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(bx,by); ctx.stroke();
+    drawClockwiseArc(ctx,ax,ay,40,bearSingleDeg,'rgba(37,99,235,1)',pad3(bearSingleDeg));
+    drawClockwiseArc(ctx,bx,by,32,backDeg,'rgba(220,38,38,1)',pad3(backDeg));
+    ctx.beginPath(); ctx.arc(ax,ay,6,0,Math.PI*2); ctx.fillStyle='#0f172a'; ctx.fill(); drawPointTag(ctx,'A',ax-14,ay+14,'center');
+    ctx.beginPath(); ctx.arc(bx,by,10,0,Math.PI*2); ctx.fillStyle='#2563eb'; ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); drawPointTag(ctx,'B (drag)',bx+32,by+16,'center');
+    const slider=document.getElementById('br-s-slider'), lbl=document.getElementById('br-s-lbl');
+    if (slider) slider.value=bearSingleDeg; if (lbl) lbl.textContent=pad3(bearSingleDeg);
+    const coInt = bearSingleDeg<=180 ? (180-bearSingleDeg) : (360-bearSingleDeg);
+    document.getElementById('bear-readout').innerHTML = `<strong>B from A (blue):</strong> ${pad3(bearSingleDeg)}<br/><strong>A from B (red):</strong> ${pad3(backDeg)}<br/><small>Co-interior angle: ${coInt}°</small>`;
+  } else {
+    const b1=bearJourneyDeg, b2=(b1+bearTurnDir*90+360)%360, r1=(b1-90)*Math.PI/180, r2=(b2-90)*Math.PI/180;
+    const pA={x:0,y:0}, pB={x:Math.cos(r1)*bearLeg1,y:Math.sin(r1)*bearLeg1}, pC={x:pB.x+Math.cos(r2)*bearLeg2,y:pB.y+Math.sin(r2)*bearLeg2};
+    const pts=[pA,pB,pC], minX=Math.min(...pts.map(p=>p.x)), maxX=Math.max(...pts.map(p=>p.x)), minY=Math.min(...pts.map(p=>p.y)), maxY=Math.max(...pts.map(p=>p.y));
+    const spanX=Math.max(1,maxX-minX), spanY=Math.max(1,maxY-minY), scale=Math.min((W-180)/spanX,(H-150)/spanY);
+    const offX=(W-spanX*scale)/2-minX*scale, offY=(H-spanY*scale)/2-minY*scale+20;
+    const sA={x:pA.x*scale+offX,y:pA.y*scale+offY}, sB={x:pB.x*scale+offX,y:pB.y*scale+offY}, sC={x:pC.x*scale+offX,y:pC.y*scale+offY};
+    ctx.beginPath(); ctx.moveTo(sA.x,sA.y); ctx.lineTo(sB.x,sB.y); ctx.lineTo(sC.x,sC.y); ctx.closePath(); ctx.fillStyle='rgba(239,246,255,0.75)'; ctx.fill();
+    ctx.save(); ctx.setLineDash([6,4]); ctx.strokeStyle='#64748b'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(sA.x,sA.y); ctx.lineTo(sC.x,sC.y); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle='#1d4ed8'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(sA.x,sA.y); ctx.lineTo(sB.x,sB.y); ctx.lineTo(sC.x,sC.y); ctx.stroke();
+    const u1={x:(sA.x-sB.x)/Math.hypot(sA.x-sB.x,sA.y-sB.y),y:(sA.y-sB.y)/Math.hypot(sA.x-sB.x,sA.y-sB.y)};
+    const u2={x:(sC.x-sB.x)/Math.hypot(sC.x-sB.x,sC.y-sB.y),y:(sC.y-sB.y)/Math.hypot(sC.x-sB.x,sC.y-sB.y)};
+    ctx.strokeStyle='#dc2626'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(sB.x+u1.x*14,sB.y+u1.y*14); ctx.lineTo(sB.x+(u1.x+u2.x)*14,sB.y+(u1.y+u2.y)*14); ctx.lineTo(sB.x+u2.x*14,sB.y+u2.y*14); ctx.stroke();
+    drawNorthArrow(ctx,sA.x,sA.y,58,'N'); drawNorthArrow(ctx,sB.x,sB.y,58,'N'); drawNorthArrow(ctx,sC.x,sC.y,58,'N');
+    drawClockwiseArc(ctx,sA.x,sA.y,26,b1,'rgba(37,99,235,1)',pad3(b1)); drawClockwiseArc(ctx,sB.x,sB.y,24,b2,'rgba(5,150,105,1)',pad3(b2));
+    [[sA,'A'],[sB,'B'],[sC,'C']].forEach(([pt,name])=>{ctx.beginPath();ctx.arc(pt.x,pt.y,5,0,Math.PI*2);ctx.fillStyle='#0f172a';ctx.fill();drawPointTag(ctx,name,pt.x-14,pt.y+16,'center');});
+    const ac=Math.hypot(bearLeg1,bearLeg2), bearAC=(Math.atan2(pC.y-pA.y,pC.x-pA.x)*180/Math.PI+90+360)%360, bearCA=(bearAC+180)%360, angBAC=Math.atan2(bearLeg2,bearLeg1)*180/Math.PI;
+    document.getElementById('br-j1-lbl').textContent=pad3(b1); document.getElementById('br-d1-lbl').textContent=`${bearLeg1} km`; document.getElementById('br-d2-lbl').textContent=`${bearLeg2} km`;
+    document.getElementById('bear-readout').innerHTML=`<strong>Bearing B → C:</strong> ${pad3(b2)} (∠ABC = 90°)<br/><strong>AC:</strong> <strong>${ac.toFixed(2)} km</strong> | <strong>∠BAC:</strong> ${angBAC.toFixed(1)}°<br/><strong>C from A:</strong> ${bearAC.toFixed(1).padStart(5,'0')}° | <strong>A from C:</strong> ${bearCA.toFixed(1).padStart(5,'0')}°`;
+  }
+}
+bindTouchCanvas(bearCanvas,
+  e => { if (bearMode !== 'single') return; const pos = getCanvasPos(bearCanvas, e, 660, 440), rad = (bearSingleDeg-90)*Math.PI/180; if (Math.hypot(pos.x-(330+Math.cos(rad)*bearSingleDist), pos.y-(230+Math.sin(rad)*bearSingleDist)) < 34) bearDragging = true; },
+  e => { if (!bearDragging || bearMode !== 'single') return; const pos = getCanvasPos(bearCanvas, e, 660, 440), dx = pos.x - 330, dy = pos.y - 230; bearSingleDeg = Math.round((Math.atan2(dy, dx)*180/Math.PI + 90 + 360) % 360); bearSingleDist = Math.max(85, Math.min(175, Math.hypot(dx, dy))); drawBearingLab(); },
+  () => { bearDragging = false; }
+);
+
+const activeBearingStudios = {};
+function createBearingStudio(mountEl, config, onPass) {
+  const uid = config.uid, legs = config.legs;
+  const st = { legs, drawn: [], dragging: false, dragPos: null, showOctants: true, submitted: false, canvasW: 620, canvasH: 350, startX: config.startX || (legs.length === 1 ? 310 : 240), startY: config.startY || (legs.length === 1 ? 185 : 195) };
+  mountEl.innerHTML = `
+    <div class="bear-draw-shell">
+      <div class="bear-draw-toolbar">
+        <span id="bd-instr-${uid}" style="color:#1e40af;">Drag from ${legs[0].fromShort} toward ${legs[0].toShort}</span>
+        <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+          <label style="display:inline-flex; align-items:center; gap:0.3rem; cursor:pointer;"><input type="checkbox" id="bd-oct-${uid}" checked /> Show 8ths</label>
+          <button type="button" class="btn secondary" id="bd-undo-${uid}" style="padding:0.28rem 0.65rem; font-size:0.78rem;" disabled>↶ Undo</button>
+          <button type="button" class="btn secondary" id="bd-clear-${uid}" style="padding:0.28rem 0.65rem; font-size:0.78rem;">↺ Redraw</button>
+          ${config.showNewBtn ? `<button type="button" class="btn secondary" id="bd-new-${uid}" style="padding:0.28rem 0.65rem; font-size:0.78rem;">🎲 New Route</button>` : ''}
+        </div>
+      </div>
+      <canvas id="bd-canvas-${uid}" class="interactive-canvas drafting-grid" width="620" height="350" style="border:none; border-radius:0;"></canvas>
+    </div>
+    <div class="bear-dist-inputs" id="bd-inputs-${uid}">
+      ${legs.map((l, i) => `<div class="bear-dist-row"><span>Distance ${l.fromShort} → ${l.toShort}:</span><div style="display:flex; gap:0.35rem; align-items:center;"><input type="text" inputmode="decimal" id="bd-dist-${uid}-${i}" placeholder="e.g. ${l.distance}" /><select id="bd-unit-${uid}-${i}"><option value="m" ${l.unit==='m'?'selected':''}>m</option><option value="km" ${l.unit==='km'?'selected':''}>km</option></select></div></div>`).join('')}
+    </div>
+    <div class="btn-row" style="margin-top:0.65rem;"><button type="button" class="btn" id="bd-check-${uid}">Check Bearing Drawing</button></div>
+    <div class="feedback-msg" id="bd-fb-${uid}"></div>`;
+
+  const cvs = document.getElementById(`bd-canvas-${uid}`), octCb = document.getElementById(`bd-oct-${uid}`), undoBtn = document.getElementById(`bd-undo-${uid}`), instrEl = document.getElementById(`bd-instr-${uid}`), fbEl = document.getElementById(`bd-fb-${uid}`);
+  const getOrigin = () => st.drawn.length === 0 ? { x: st.startX, y: st.startY } : { x: st.drawn[st.drawn.length-1].endX, y: st.drawn[st.drawn.length-1].endY };
+  const updateInstr = () => {
+    if (undoBtn) undoBtn.disabled = (st.drawn.length === 0);
+    instrEl.textContent = st.drawn.length < st.legs.length
+      ? `Drag from ${st.legs[st.drawn.length].fromShort} toward ${st.legs[st.drawn.length].toShort} (${pad3(st.legs[st.drawn.length].bearing)})`
+      : `Enter distance label${st.legs.length > 1 ? 's' : ''} below & click Check!`;
+  };
+  const drawOctants = (ctx, x, y) => {
+    if (!st.showOctants) return;
+    ctx.save();
+    for (let i = 0; i < 8; i++) { const a = (i*45)*Math.PI/180; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+Math.sin(a)*130,y-Math.cos(a)*130); ctx.strokeStyle=i%2===0?'rgba(100,116,139,0.28)':'rgba(99,102,241,0.25)'; ctx.setLineDash(i%2===0?[4,4]:[3,5]); ctx.lineWidth=1.2; ctx.stroke(); }
+    ctx.restore();
+  };
+  function redraw() {
+    if (!cvs) return;
+    const ctx = setupCanvas(cvs, st.canvasW, st.canvasH);
+    ctx.clearRect(0, 0, st.canvasW, st.canvasH);
+    st.drawn.forEach((d, idx) => {
+      const pl = st.legs[idx], isCard = (pl.bearing % 90 === 0);
+      const octOk = isCard ? shortestAngDiff(d.angleDeg, pl.bearing) <= 12 : getOctantIndex(d.angleDeg) === getOctantIndex(pl.bearing);
+      const col = st.submitted ? (octOk ? 'rgba(5,150,105,1)' : 'rgba(225,29,72,1)') : 'rgba(37,99,235,1)';
+      if (st.submitted) drawOctants(ctx, d.startX, d.startY);
+      drawNorthArrow(ctx, d.startX, d.startY, 56, 'N');
+      drawClockwiseArc(ctx, d.startX, d.startY, 28, d.angleDeg, col, st.submitted ? pad3(d.angleDeg) : '');
+      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(d.startX, d.startY); ctx.lineTo(d.endX, d.endY); ctx.stroke();
+      ctx.beginPath(); ctx.arc(d.startX, d.startY, 5, 0, Math.PI*2); ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.beginPath(); ctx.arc(d.endX, d.endY, 5, 0, Math.PI*2); ctx.fillStyle = col; ctx.fill();
+      if (idx === 0) drawPointTag(ctx, pl.fromShort, d.startX - 14, d.startY + 6, 'right');
+      drawPointTag(ctx, pl.toShort, d.endX + (d.endX >= d.startX ? 14 : -14), d.endY + 10, d.endX >= d.startX ? 'left' : 'right');
+
+      const val = document.getElementById(`bd-dist-${uid}-${idx}`)?.value?.trim(), unit = document.getElementById(`bd-unit-${uid}-${idx}`)?.value || pl.unit;
+      const lbl = val ? `${val} ${unit}` : '?', mx = (d.startX + d.endX)/2, my = (d.startY + d.endY)/2;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.font = 'bold 11.5px monospace';
+      const tw = ctx.measureText(lbl).width + 14;
+      ctx.beginPath(); ctx.roundRect(mx - tw/2, my - 11, tw, 22, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#0f172a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lbl, mx, my);
+
+      if (st.submitted && !octOk) {
+        const len = Math.hypot(d.endX - d.startX, d.endY - d.startY), tr = pl.bearing * Math.PI / 180;
+        ctx.save(); ctx.setLineDash([6,5]); ctx.strokeStyle = '#10b981'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(d.startX, d.startY); ctx.lineTo(d.startX + Math.sin(tr)*len, d.startY - Math.cos(tr)*len); ctx.stroke(); ctx.restore();
+        drawClockwiseArc(ctx, d.startX, d.startY, 44, pl.bearing, 'rgba(16,185,129,1)', pad3(pl.bearing));
+      }
+    });
+    if (st.drawn.length < st.legs.length) {
+      const origin = getOrigin(), cur = st.legs[st.drawn.length];
+      drawOctants(ctx, origin.x, origin.y); drawNorthArrow(ctx, origin.x, origin.y, 58, 'N');
+      ctx.beginPath(); ctx.arc(origin.x, origin.y, 6, 0, Math.PI*2); ctx.fillStyle = '#2563eb'; ctx.fill();
+      if (st.drawn.length === 0) drawPointTag(ctx, cur.fromShort, origin.x - 14, origin.y + 6, 'right');
+      if (st.dragging && st.dragPos) {
+        const deg = calcBearingDeg(origin.x, origin.y, st.dragPos.x, st.dragPos.y);
+        drawClockwiseArc(ctx, origin.x, origin.y, 30, deg, 'rgba(79,70,229,1)', '');
+        ctx.strokeStyle = 'rgba(79,70,229,0.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(origin.x, origin.y); ctx.lineTo(st.dragPos.x, st.dragPos.y); ctx.stroke();
+        ctx.beginPath(); ctx.arc(st.dragPos.x, st.dragPos.y, 5, 0, Math.PI*2); ctx.fillStyle = '#4f46e5'; ctx.fill();
+        drawPointTag(ctx, cur.toShort, st.dragPos.x + 14, st.dragPos.y + 6, 'left');
+      }
+    }
+  }
+  bindTouchCanvas(cvs,
+    e => { if (st.submitted || st.drawn.length >= st.legs.length) return; st.dragging = true; st.dragPos = getCanvasPos(cvs, e, st.canvasW, st.canvasH); redraw(); },
+    e => { if (!st.dragging) return; st.dragPos = getCanvasPos(cvs, e, st.canvasW, st.canvasH); redraw(); },
+    () => {
+      if (!st.dragging) return; st.dragging = false;
+      const end = st.dragPos, origin = getOrigin(); st.dragPos = null;
+      if (!end || Math.hypot(end.x - origin.x, end.y - origin.y) < 22) { redraw(); return; }
+      const cx = Math.max(20, Math.min(st.canvasW - 20, end.x)), cy = Math.max(20, Math.min(st.canvasH - 20, end.y));
+      st.drawn.push({ startX: origin.x, startY: origin.y, endX: cx, endY: cy, angleDeg: calcBearingDeg(origin.x, origin.y, cx, cy) });
+      updateInstr(); redraw();
+    }
+  );
+  octCb.addEventListener('change', e => { st.showOctants = e.target.checked; redraw(); });
+  st.legs.forEach((_, i) => { document.getElementById(`bd-dist-${uid}-${i}`).addEventListener('input', redraw); document.getElementById(`bd-unit-${uid}-${i}`).addEventListener('change', redraw); });
+  undoBtn.addEventListener('click', () => { if (st.drawn.length === 0) return; st.drawn.pop(); st.submitted = false; st.dragging = false; fbEl.className = 'feedback-msg'; fbEl.textContent = ''; updateInstr(); redraw(); });
+  document.getElementById(`bd-clear-${uid}`).addEventListener('click', () => { st.drawn = []; st.submitted = false; st.dragging = false; fbEl.className = 'feedback-msg'; fbEl.textContent = ''; updateInstr(); redraw(); });
+  if (config.showNewBtn) document.getElementById(`bd-new-${uid}`).addEventListener('click', () => initLesson7DrawStudio());
+  document.getElementById(`bd-check-${uid}`).addEventListener('click', () => {
+    unlockAudioContext();
+    if (st.drawn.length < st.legs.length) { fbEl.className = 'feedback-msg bad'; fbEl.textContent = `Please finish drawing all ${st.legs.length} leg(s) first.`; playEhh(); return; }
+    let ok = true; const msgs = [];
+    st.legs.forEach((tl, idx) => {
+      const dl = st.drawn[idx], isCard = (tl.bearing % 90 === 0);
+      const octOk = isCard ? shortestAngDiff(dl.angleDeg, tl.bearing) <= 12 : getOctantIndex(dl.angleDeg) === getOctantIndex(tl.bearing);
+      if (!octOk) { ok = false; msgs.push(`Leg ${tl.fromShort}→${tl.toShort}: You drew ${pad3(dl.angleDeg)}, but ${pad3(tl.bearing)} belongs in ${getOctantLabel(getOctantIndex(tl.bearing))}.`); }
+      else msgs.push(`✓ Leg ${tl.fromShort}→${tl.toShort}: Correct octant (${pad3(dl.angleDeg)}).`);
+      const rawVal = document.getElementById(`bd-dist-${uid}-${idx}`).value.trim(), unitVal = document.getElementById(`bd-unit-${uid}-${idx}`).value, numVal = parseFloat(rawVal);
+      if (isNaN(numVal) || Math.abs(numVal - tl.distance) > 0.01 || unitVal !== tl.unit) { ok = false; msgs.push(`Distance ${tl.fromShort}→${tl.toShort}: Expected ${tl.distance} ${tl.unit}.`); }
+      else msgs.push(`✓ Distance: ${numVal} ${unitVal}.`);
+    });
+    if (st.legs.length === 2) {
+      const len1 = Math.hypot(st.drawn[0].endX - st.drawn[0].startX, st.drawn[0].endY - st.drawn[0].startY);
+      const len2 = Math.hypot(st.drawn[1].endX - st.drawn[1].startX, st.drawn[1].endY - st.drawn[1].startY);
+      const d1 = st.legs[0].distance, d2 = st.legs[1].distance;
+      if (d1 > d2 && len1 <= len2) { ok = false; msgs.push(`✗ Scale check: ${st.legs[0].fromShort}${st.legs[0].toShort} (${d1} ${st.legs[0].unit}) must be LONGER than ${st.legs[1].fromShort}${st.legs[1].toShort} (${d2} ${st.legs[1].unit})!`); }
+      else if (d1 < d2 && len1 >= len2) { ok = false; msgs.push(`✗ Scale check: ${st.legs[0].fromShort}${st.legs[0].toShort} (${d1} ${st.legs[0].unit}) must be SHORTER than ${st.legs[1].fromShort}${st.legs[1].toShort} (${d2} ${st.legs[1].unit})!`); }
+      else if (d1 !== d2) msgs.push(`✓ Relative lengths look great!`);
+    }
+    st.submitted = true; redraw();
+    if (ok) { fbEl.className = 'feedback-msg ok'; fbEl.innerHTML = msgs.join('<br/>'); playDing(); triggerCelebration(); if (onPass) onPass(); }
+    else { fbEl.className = 'feedback-msg bad'; fbEl.innerHTML = msgs.join('<br/>') + `<br/><small>Tap ↶ Undo or ↺ Redraw to adjust.</small>`; playEhh(); }
+  });
+  st.redraw = redraw; activeBearingStudios[uid] = st; updateInstr(); redraw();
+}
+function redrawAllActiveBearingStudios() { Object.values(activeBearingStudios).forEach(st => { if (st.redraw) st.redraw(); }); }
+function initLesson7DrawStudio() {
+  const mount = document.getElementById('lesson7-draw-studio-mount'); if (!mount) return;
+  const twoLeg = l7DrawFilter === 'two' ? true : (l7DrawFilter === 'single' ? false : Math.random() < 0.65);
+  const b1 = Math.floor(Math.random()*8)*45 + Math.floor(Math.random()*28) + 9, b2 = (b1 + (Math.random() < 0.5 ? 90 : -90) + 360) % 360;
+  const d1 = [4, 5, 8, 12, 15][Math.floor(Math.random()*5)], d2 = d1 === 5 ? 12 : (d1 === 12 ? 5 : (d1 === 15 ? 8 : 6));
+  const legs = twoLeg ? [{fromShort:'A',toShort:'B',bearing:b1,distance:d1,unit:'km'},{fromShort:'B',toShort:'C',bearing:b2,distance:d2,unit:'km'}] : [{fromShort:'A',toShort:'B',bearing:b1,distance:d1,unit:'km'}];
+  const filterBarHTML = `<div class="btn-row" style="align-items:center; margin-bottom:0.65rem;"><span style="font-size:0.82rem; font-weight:700; color:var(--muted);">Journey Type:</span><button type="button" class="btn ${l7DrawFilter==='single'?'active-tab':'secondary'}" onclick="setL7DrawFilter('single')">1-Step Bearing</button><button type="button" class="btn ${l7DrawFilter==='two'?'active-tab':'secondary'}" onclick="setL7DrawFilter('two')">2-Step Right-Angled</button><button type="button" class="btn ${l7DrawFilter==='mix'?'active-tab':'secondary'}" onclick="setL7DrawFilter('mix')">Random Mix</button></div>`;
+  const promptHTML = twoLeg ? `<p style="margin:0 0 0.6rem; font-weight:600;">Task: Draw <strong>A→B</strong> on <strong>${pad3(b1)}</strong> for <strong>${d1} km</strong>, then <strong>B→C</strong> on <strong>${pad3(b2)}</strong> for <strong>${d2} km</strong>.</p>` : `<p style="margin:0 0 0.6rem; font-weight:600;">Task: Draw <strong>B</strong> from <strong>A</strong> on bearing <strong>${pad3(b1)}</strong> for <strong>${d1} km</strong>.</p>`;
+  mount.innerHTML = filterBarHTML + promptHTML + `<div id="l7-studio-inner"></div>`;
+  createBearingStudio(document.getElementById('l7-studio-inner'), { uid: 'l7', legs, showNewBtn: true });
+}
+
+/* ============================================================================
+   8. 60-QUESTION BANK (15 PER SECTION)
+   ============================================================================ */
+const QUESTIONS = [
+  { id:1, topic:'pythagoras', challenge:false, title:"Pythagorean Triple (Hypotenuse)", text:"A right-angled triangle has legs 9 cm and 12 cm. Calculate the hypotenuse.", unit:"cm", answer:15, tol:0.05, hint:"Compute √(9² + 12²).", solution:"c² = 81 + 144 = 225 ⇒ c = 15 cm." },
+  { id:2, topic:'pythagoras', challenge:false, title:"Ladder Against a Brick Wall", text:"A 13 m ladder leans against a vertical wall with its foot 5 m from the base. How high up the wall does it reach?", unit:"m", answer:12, tol:0.05, svg:`<svg viewBox="0 0 240 165" width="220"><rect x="0" y="140" width="240" height="25" fill="#dcfce7"/><rect x="25" y="20" width="22" height="120" fill="#b45309" stroke="#78350f" stroke-width="1.8"/><line x1="47" y1="32" x2="175" y2="140" stroke="#334155" stroke-width="4"/><rect x="47" y="128" width="12" height="12" fill="none" stroke="#0f172a" stroke-width="1.5"/><text x="102" y="156" font-size="11" font-weight="bold">5 m</text><text x="122" y="82" font-size="11" font-weight="bold" transform="rotate(40 122 82)">13 m</text><text x="53" y="90" font-size="11" font-weight="bold" fill="#dc2626">h m</text></svg>`, hint:"h² = 13² − 5².", solution:"h = √(169 − 25) = √144 = 12 m." },
+  { id:3, topic:'pythagoras', challenge:false, title:"Decimal Hypotenuse", text:"A right-angled triangle has legs 7.6 cm and 8.5 cm. Calculate the hypotenuse to 1 d.p.", unit:"cm", answer:11.4, tol:0.1, hint:"Square both legs, add, take √.", solution:"x = √(7.6² + 8.5²) = √130.01 ≈ 11.4 cm." },
+  { id:4, topic:'pythagoras', challenge:false, title:"Decimal Shorter Side", text:"Hypotenuse is 23 mm and one leg is 5 mm. Find the other leg to 1 d.p.", unit:"mm", answer:22.4, tol:0.1, hint:"x² = 23² − 5².", solution:"x = √(529 − 25) = √504 ≈ 22.4 mm." },
+  { id:5, topic:'pythagoras', challenge:false, title:"Scaled 3–4–5 Triangle", text:"Legs are 150 cm and 200 cm. Find the hypotenuse.", unit:"cm", answer:250, tol:0.1, hint:"3-4-5 scaled by 50.", solution:"c = √(150² + 200²) = 250 cm." },
+  { id:6, topic:'pythagoras', challenge:false, title:"Decimal Triple (Shorter Side)", text:"Hypotenuse is 6.5 cm and vertical leg is 6 cm. Find the exact base leg.", unit:"cm", answer:2.5, tol:0.05, hint:"x² = 6.5² − 6².", solution:"x = √(42.25 − 36) = √6.25 = 2.5 cm." },
+  { id:7, topic:'pythagoras', challenge:false, title:"Shorter Side (Decimals)", text:"Hypotenuse 12.4 cm, base 11.1 cm. Find the missing leg to 1 d.p.", unit:"cm", answer:5.5, tol:0.1, hint:"x² = 12.4² − 11.1².", solution:"x = √30.55 ≈ 5.5 cm." },
+  { id:8, topic:'pythagoras', challenge:false, title:"Cadet Parade Displacement", text:"A parade marches 5 m due East then 12 m due North. Straight-line distance from start?", unit:"m", answer:13, tol:0.05, hint:"Use 5² + 12².", solution:"d = √(25 + 144) = 13 m." },
+  { id:9, topic:'pythagoras', challenge:false, title:"Zipline Cable Length", text:"Platform is 50 m high and 200 m horizontally from landing. Minimum cable length to 1 d.p.?", unit:"m", answer:206.2, tol:0.15, hint:"x² = 200² + 50².", solution:"x = √42,500 ≈ 206.2 m." },
+  { id:10, topic:'pythagoras', challenge:false, title:"Splitting a Non-Right Triangle (1)", text:"In ΔABC, AB = 10 cm, AC = 17 cm, height AD = 8 cm. Find total base BC.", unit:"cm", answer:21, tol:0.05, svg:`<svg viewBox="0 0 260 140" width="240"><polygon points="25,115 85,25 235,115" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><line x1="85" y1="25" x2="85" y2="115" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/><rect x="85" y="103" width="12" height="12" fill="none" stroke="#dc2626" stroke-width="1.5"/><text x="12" y="122" font-size="11" font-weight="bold">B</text><text x="81" y="18" font-size="11" font-weight="bold">A</text><text x="240" y="122" font-size="11" font-weight="bold">C</text><text x="81" y="130" font-size="11" font-weight="bold">D</text><text x="35" y="65" font-size="11" font-weight="bold">10 cm</text><text x="165" y="65" font-size="11" font-weight="bold">17 cm</text><text x="90" y="78" font-size="11" font-weight="bold" fill="#dc2626">8 cm</text></svg>`, hint:"Find BD and CD separately, then add.", solution:"BD = 6 cm, CD = 15 cm ⇒ BC = 21 cm." },
+  { id:11, topic:'pythagoras', challenge:false, title:"Splitting a Non-Right Triangle (2)", text:"In ΔPQR, PQ = 15 cm, PR = 13 cm, height PS = 12 cm. Find total base QR.", unit:"cm", answer:14, tol:0.05, hint:"QS = √(15²−12²), RS = √(13²−12²).", solution:"QS = 9 cm, RS = 5 cm ⇒ QR = 14 cm." },
+  { id:12, topic:'pythagoras', challenge:false, title:"Triangle Inscribed in a Rectangle", text:"Rectangle PQRS has PQ = 12 m, PS = 4 m. Point A lies on PQ with AQ = 2 m. Find AS to 1 d.p.", unit:"m", answer:10.8, tol:0.1, svg:`<svg viewBox="0 0 250 130" width="230"><rect x="25" y="25" width="195" height="75" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/><line x1="185" y1="25" x2="25" y2="100" stroke="#dc2626" stroke-width="2"/><text x="14" y="25" font-size="11" font-weight="bold">P</text><text x="182" y="18" font-size="11" font-weight="bold">A</text><text x="224" y="25" font-size="11" font-weight="bold">Q</text><text x="14" y="110" font-size="11" font-weight="bold">S</text><text x="224" y="110" font-size="11" font-weight="bold">R</text><text x="196" y="18" font-size="10" font-weight="bold">2 m</text><text x="112" y="115" font-size="11" font-weight="bold">12 m</text><text x="3" y="65" font-size="11" font-weight="bold">4 m</text></svg>`, hint:"AP = 10 m, PS = 4 m.", solution:"AS = √(10² + 4²) = √116 ≈ 10.8 m." },
+  { id:13, topic:'pythagoras', challenge:true, title:"Challenge 1: Algebraic Pythagorean Triple", text:"A right-angled triangle has legs 5 cm and 24x cm, and hypotenuse 26x cm. Solve for x.", unit:"", answer:0.5, tol:0.01, hint:"5² + (24x)² = (26x)² ⇒ 25 + 576x² = 676x².", solution:"100x² = 25 ⇒ x² = 0.25 ⇒ x = 0.5." },
+  { id:14, topic:'pythagoras', challenge:true, title:"Challenge 2: 3D Cuboid Space Diagonal", text:"A cuboid ABCDEFGH has AB = 10 cm, BC = 3 cm, height CH = 4 cm. Find space diagonal AH to 1 d.p.", unit:"cm", answer:11.2, tol:0.1, svg:`<svg viewBox="0 0 260 155" width="240"><rect x="45" y="50" width="145" height="65" fill="none" stroke="#0f172a" stroke-width="1.8"/><rect x="75" y="25" width="145" height="65" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="45" y1="50" x2="75" y2="25" stroke="#0f172a" stroke-width="1.8"/><line x1="190" y1="50" x2="220" y2="25" stroke="#0f172a" stroke-width="1.8"/><line x1="190" y1="115" x2="220" y2="90" stroke="#0f172a" stroke-width="1.8"/><line x1="45" y1="115" x2="75" y2="90" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="45" y1="115" x2="220" y2="25" stroke="#7c3aed" stroke-width="2.2" stroke-dasharray="5,3"/><text x="32" y="124" font-size="11" font-weight="bold">A</text><text x="192" y="128" font-size="11" font-weight="bold">B</text><text x="224" y="94" font-size="11" font-weight="bold">C</text><text x="224" y="25" font-size="11" font-weight="bold">H</text><text x="108" y="132" font-size="11" font-weight="bold">10 cm</text><text x="211" y="110" font-size="11" font-weight="bold">3 cm</text><text x="226" y="60" font-size="11" font-weight="bold">4 cm</text></svg>`, hint:"AC² = 10² + 3² = 109, then AH = √(109 + 4²).", solution:"AH = √125 ≈ 11.2 cm." },
+  { id:15, topic:'pythagoras', challenge:true, title:"Challenge 3: Side of a Square from Diagonal", text:"A square tile has a diagonal of 10 cm. Find its side length to 2 d.p.", unit:"cm", answer:7.07, tol:0.02, hint:"s² + s² = 10² ⇒ 2s² = 100.", solution:"s = √50 ≈ 7.07 cm." },
+
+  { id:16, topic:'trig', challenge:false, title:"Evaluating Sine as a Decimal", text:"In right ΔPQR (∠Q = 90°), PQ = 8 cm, QR = 15 cm, PR = 17 cm. Find sin(∠P) to 2 d.p.", unit:"", answer:0.88, tol:0.015, hint:"sin P = QR / PR = 15 / 17.", solution:"15 / 17 = 0.8823... ≈ 0.88." },
+  { id:17, topic:'trig', challenge:false, title:"Evaluating Tangent as a Decimal", text:"In right ΔPQR (∠Q = 90°), PQ = 8 cm, QR = 15 cm, PR = 17 cm. Find tan(∠R) to 2 d.p.", unit:"", answer:0.53, tol:0.015, hint:"tan R = PQ / QR = 8 / 15.", solution:"8 / 15 = 0.5333... ≈ 0.53." },
+  { id:18, topic:'trig', challenge:false, title:"Missing Side (Numerator — Cosine)", text:"In ΔABC (∠C = 90°), AB = 8 cm and ∠ABC = 24°. Find BC to 2 d.p.", unit:"cm", answer:7.31, tol:0.03, hint:"BC = 8 × cos(24°).", solution:"8 × cos(24°) ≈ 7.31 cm." },
+  { id:19, topic:'trig', challenge:false, title:"Missing Side (Numerator — Sine)", text:"In ΔABC (∠C = 90°), AB = 8 cm and ∠ABC = 24°. Find AC to 2 d.p.", unit:"cm", answer:3.25, tol:0.03, hint:"AC = 8 × sin(24°).", solution:"8 × sin(24°) ≈ 3.25 cm." },
+  { id:20, topic:'trig', challenge:false, title:"Missing Side (Denominator — Tangent 1)", text:"In ΔABC (∠C = 90°), AC = 10 cm and ∠ABC = 36°. Find BC to 1 d.p.", unit:"cm", answer:13.8, tol:0.1, hint:"tan 36° = 10 / BC.", solution:"BC = 10 / tan(36°) ≈ 13.8 cm." },
+  { id:21, topic:'trig', challenge:false, title:"Missing Side (Denominator — Tangent 2)", text:"In ΔABC (∠C = 90°), AC = 15 cm and ∠ABC = 20°. Find BC to 1 d.p.", unit:"cm", answer:41.2, tol:0.15, hint:"BC = 15 / tan(20°).", solution:"15 / tan(20°) ≈ 41.2 cm." },
+  { id:22, topic:'trig', challenge:false, title:"Missing Hypotenuse (Cosine)", text:"In ΔABC (∠C = 90°), BC = 5 cm and ∠ABC = 30°. Find hypotenuse AB to 2 d.p.", unit:"cm", answer:5.77, tol:0.03, hint:"AB = 5 / cos(30°).", solution:"5 / cos(30°) ≈ 5.77 cm." },
+  { id:23, topic:'trig', challenge:false, title:"Missing Angle (Inverse Tangent)", text:"In ΔABC (∠C = 90°), AC = 10 cm, BC = 5 cm. Find ∠ABC to 1 d.p.", unit:"°", answer:63.4, tol:0.1, hint:"tan⁻¹(10 / 5).", solution:"tan⁻¹(2) ≈ 63.4°." },
+  { id:24, topic:'trig', challenge:false, title:"Missing Angle (Inverse Cosine)", text:"In ΔABC (∠C = 90°), BC = 5 cm, AB = 12 cm. Find ∠ABC to 1 d.p.", unit:"°", answer:65.4, tol:0.1, hint:"cos⁻¹(5 / 12).", solution:"cos⁻¹(5 / 12) ≈ 65.4°." },
+  { id:25, topic:'trig', challenge:false, title:"Missing Angle (Kite String)", text:"A taut kite string 40 m long reaches 28 m vertically above the hand. Find its angle with the horizontal to 1 d.p.", unit:"°", answer:44.4, tol:0.1, svg:`<svg viewBox="0 0 240 155" width="220"><rect x="0" y="0" width="240" height="155" fill="#f0f9ff" rx="8"/><line x1="40" y1="125" x2="195" y2="125" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/><line x1="195" y1="30" x2="195" y2="125" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/><line x1="40" y1="125" x2="195" y2="30" stroke="#0f172a" stroke-width="2"/><polygon points="195,12 210,27 195,42 180,27" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><rect x="183" y="113" width="12" height="12" fill="none" stroke="#2563eb" stroke-width="1.5"/><text x="72" y="120" font-size="11" font-weight="bold" fill="#dc2626">θ</text><text x="95" y="68" font-size="11" font-weight="bold" transform="rotate(-31 95 68)">40 m</text><text x="200" y="85" font-size="11" font-weight="bold" fill="#2563eb">28 m</text></svg>`, hint:"sin⁻¹(28 / 40).", solution:"sin⁻¹(0.7) ≈ 44.4°." },
+  { id:26, topic:'trig', challenge:false, title:"Isosceles Right Triangle", text:"In right ΔABC (∠B = 90°), AB = BC and AC = 14 m. Find BC to 1 d.p.", unit:"m", answer:9.9, tol:0.1, hint:"Base angles are 45°.", solution:"14 × cos(45°) ≈ 9.9 m." },
+  { id:27, topic:'trig', challenge:false, title:"Compound Right Triangle", text:"In ΔABC, BD ⊥ AC at D, AB = 20 cm, AD = 16 cm, CD = 8 cm. Find ∠BCD to 1 d.p.", unit:"°", answer:56.3, tol:0.1, svg:`<svg viewBox="0 0 260 155" width="240"><polygon points="25,130 165,30 230,130" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/><line x1="165" y1="30" x2="165" y2="130" stroke="#2563eb" stroke-width="2"/><rect x="165" y="118" width="12" height="12" fill="none" stroke="#2563eb"/><text x="14" y="138" font-size="11" font-weight="bold">A</text><text x="161" y="22" font-size="11" font-weight="bold">B</text><text x="235" y="138" font-size="11" font-weight="bold">C</text><text x="161" y="145" font-size="11" font-weight="bold">D</text><text x="72" y="72" font-size="11" font-weight="bold" transform="rotate(-35 72 72)">20 cm</text><text x="85" y="145" font-size="11" font-weight="bold">16 cm</text><text x="192" y="145" font-size="11" font-weight="bold">8 cm</text></svg>`, hint:"BD = 12 cm, then tan⁻¹(12 / 8).", solution:"tan⁻¹(1.5) ≈ 56.3°." },
+  { id:28, topic:'trig', challenge:true, title:"Challenge 4: Similar Right Triangles", text:"In ΔABD, ∠BAD = 90° and AC ⊥ BD at C. AC = 9 cm, CD = 12 cm. Find AB to 1 d.p.", unit:"cm", answer:11.3, tol:0.1, svg:`<svg viewBox="0 0 240 190" width="220"><polygon points="40,25 40,155 200,155" fill="#f5f3ff" stroke="#5b21b6" stroke-width="2.2"/><line x1="40" y1="155" x2="118" y2="92" stroke="#5b21b6" stroke-width="2"/><rect x="40" y="142" width="13" height="13" fill="none" stroke="#5b21b6" stroke-width="1.8"/><path d="M 110,98 L 117,106 L 125,99" fill="none" stroke="#5b21b6" stroke-width="1.8"/><text x="26" y="25" font-size="12" font-weight="bold">B</text><text x="24" y="165" font-size="12" font-weight="bold">A</text><text x="206" y="162" font-size="12" font-weight="bold">D</text><text x="122" y="85" font-size="12" font-weight="bold">C</text><text x="64" y="118" font-size="11" font-weight="bold" transform="rotate(-39 64 118)">9 cm</text><text x="155" y="114" font-size="11" font-weight="bold" transform="rotate(39 155 114)">12 cm</text></svg>`, hint:"AD = 15 cm, ∠B = ∠CAD ⇒ 9/AB = 12/15.", solution:"AB = 11.25 ≈ 11.3 cm." },
+  { id:29, topic:'trig', challenge:true, title:"Challenge 5: 3D Flagpole with Two Wires", text:"Vertical flagpole FO stands on horizontal ground AOB. AF = 8 m, ∠FAO = 55°, OB = 6 m. Find ∠FBO to 1 d.p.", unit:"°", answer:47.5, tol:0.15, svg:`<svg viewBox="0 0 260 155" width="240"><polygon points="35,130 130,30 225,130 130,100" fill="#f5f3ff" stroke="#5b21b6" stroke-width="1.8"/><line x1="130" y1="30" x2="130" y2="100" stroke="#dc2626" stroke-width="2.2"/><line x1="35" y1="130" x2="225" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/><text x="126" y="22" font-size="11" font-weight="bold">F</text><text x="126" y="114" font-size="11" font-weight="bold">O</text><text x="22" y="136" font-size="11" font-weight="bold">A</text><text x="230" y="136" font-size="11" font-weight="bold">B</text><text x="64" y="74" font-size="11" font-weight="bold">8 m</text><text x="68" y="118" font-size="11" font-weight="bold">55°</text><text x="175" y="111" font-size="11" font-weight="bold">6 m</text></svg>`, hint:"FO = 8 sin 55° = 6.553 m, then tan⁻¹(FO/6).", solution:"tan⁻¹(6.5532/6) ≈ 47.5°." },
+  { id:30, topic:'trig', challenge:true, title:"Challenge 6: Using sin²θ + cos²θ = 1", text:"In a right triangle, sin θ = 5 / 13. Find cos θ to 2 d.p.", unit:"", answer:0.92, tol:0.015, hint:"cos²θ = 1 − (5/13)².", solution:"cos θ = 12/13 ≈ 0.92." },
+
+  { id:31, topic:'elevation', type:'click_angle', challenge:false, title:"Click Diagram 1: Angle of Elevation", text:"Click the lettered angle (A, B, C, or D) showing the angle of elevation from the student to the top of the lighthouse.", correctChoice:'B', wrongReasons:{A:"Angle A is from the vertical wall.",C:"Angle C is at the top from the wall.",D:"Angle D is below the horizontal."}, clickSvg:(qId)=>`<svg viewBox="0 0 320 205" width="310"><rect x="0" y="0" width="320" height="175" fill="#f0f9ff" rx="8"/><rect x="0" y="175" width="320" height="30" fill="#bbf7d0"/><rect x="242" y="30" width="22" height="145" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><rect x="242" y="70" width="22" height="30" fill="#fff"/><circle cx="52" cy="128" r="7" fill="#1e293b"/><line x1="52" y1="135" x2="52" y2="175" stroke="#1e293b" stroke-width="3"/><line x1="52" y1="128" x2="242" y2="128" stroke="#475569" stroke-width="2" stroke-dasharray="5,3"/><line x1="52" y1="128" x2="242" y2="30" stroke="#0f172a" stroke-width="2.2"/><g class="angle-hotspot" onclick="checkClickAngle(${qId},'A')"><path class="arc-hit" d="M 242,68 A 38,38 0 0,1 208,48" fill="none" stroke="#dc2626" stroke-width="3"/><circle class="badge-bg" cx="215" cy="68" r="12" fill="#fff" stroke="#dc2626" stroke-width="2"/><text class="badge-txt" x="215" y="72" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">A</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'B')"><path class="arc-hit" d="M 96,128 A 44,44 0 0,0 91,107" fill="none" stroke="#2563eb" stroke-width="3"/><circle class="badge-bg" cx="115" cy="112" r="12" fill="#fff" stroke="#2563eb" stroke-width="2"/><text class="badge-txt" x="115" y="116" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">B</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'C')"><path class="arc-hit" d="M 242,113 A 15,15 0 0,0 227,128" fill="none" stroke="#7c3aed" stroke-width="3"/><circle class="badge-bg" cx="222" cy="110" r="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text class="badge-txt" x="222" y="114" font-size="12" font-weight="bold" fill="#7c3aed" text-anchor="middle">C</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'D')"><path class="arc-hit" d="M 90,128 A 38,38 0 0,1 52,166" fill="none" stroke="#059669" stroke-width="3"/><circle class="badge-bg" cx="84" cy="154" r="12" fill="#fff" stroke="#059669" stroke-width="2"/><text class="badge-txt" x="84" y="158" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">D</text></g></svg>`, hint:"Starts at horizontal eye level, goes UP.", solution:"Angle B." },
+  { id:32, topic:'elevation', type:'click_angle', challenge:false, title:"Click Diagram 2: Angle of Depression (Helicopter)", text:"Click the lettered angle (A, B, C, or D) showing the angle of depression from the helicopter to the boat.", correctChoice:'A', wrongReasons:{B:"Angle B is from the vertical altitude line.",C:"Angle C is elevation from the boat.",D:"Angle D is at the cliff base."}, clickSvg:(qId)=>`<svg viewBox="0 0 320 205" width="310"><rect x="0" y="0" width="320" height="170" fill="#f0f9ff" rx="8"/><rect x="0" y="170" width="320" height="35" fill="#bae6fd"/><ellipse cx="62" cy="48" rx="22" ry="12" fill="#2563eb"/><line x1="36" y1="30" x2="88" y2="30" stroke="#0f172a" stroke-width="3"/><line x1="62" y1="30" x2="62" y2="36" stroke="#0f172a" stroke-width="2"/><polygon points="240,170 282,170 274,182 248,182" fill="#92400e"/><line x1="62" y1="48" x2="260" y2="48" stroke="#475569" stroke-width="2" stroke-dasharray="5,3"/><line x1="62" y1="48" x2="62" y2="170" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4,3"/><line x1="62" y1="48" x2="260" y2="170" stroke="#0f172a" stroke-width="2.2"/><g class="angle-hotspot" onclick="checkClickAngle(${qId},'A')"><path class="arc-hit" d="M 112,48 A 50,50 0 0,1 104,74" fill="none" stroke="#dc2626" stroke-width="3"/><circle class="badge-bg" cx="128" cy="64" r="12" fill="#fff" stroke="#dc2626" stroke-width="2"/><text class="badge-txt" x="128" y="68" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">A</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'B')"><path class="arc-hit" d="M 62,92 A 44,44 0 0,0 99,71" fill="none" stroke="#7c3aed" stroke-width="3"/><circle class="badge-bg" cx="83" cy="96" r="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text class="badge-txt" x="83" y="100" font-size="12" font-weight="bold" fill="#7c3aed" text-anchor="middle">B</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'C')"><path class="arc-hit" d="M 216,170 A 44,44 0 0,1 223,147" fill="none" stroke="#059669" stroke-width="3"/><circle class="badge-bg" cx="198" cy="156" r="12" fill="#fff" stroke="#059669" stroke-width="2"/><text class="badge-txt" x="198" y="160" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">C</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'D')"><path class="arc-hit" d="M 62,155 A 15,15 0 0,1 77,170" fill="none" stroke="#d97706" stroke-width="3"/><circle class="badge-bg" cx="85" cy="152" r="12" fill="#fff" stroke="#d97706" stroke-width="2"/><text class="badge-txt" x="85" y="156" font-size="12" font-weight="bold" fill="#d97706" text-anchor="middle">D</text></g></svg>`, hint:"Horizontal line at helicopter, going DOWN.", solution:"Angle A." },
+  { id:33, topic:'elevation', type:'click_angle', challenge:false, title:"Click Diagram 3: Elevation FROM Buoy", text:"Click the angle (A, B, C, or D) showing the angle of elevation FROM the buoy TO the navigator on the cliff.", correctChoice:'C', wrongReasons:{A:"Angle A is from the vertical cliff.",B:"Angle B is depression from the cliff.",D:"Angle D is 90°."}, clickSvg:(qId)=>`<svg viewBox="0 0 320 205" width="310"><rect x="0" y="0" width="320" height="170" fill="#f0f9ff" rx="8"/><rect x="0" y="170" width="320" height="35" fill="#bae6fd"/><polygon points="15,205 15,45 65,45 65,170 75,205" fill="#a8a29e" stroke="#57534e" stroke-width="2"/><circle cx="58" cy="34" r="5" fill="#1e293b"/><line x1="58" y1="39" x2="58" y2="45" stroke="#1e293b" stroke-width="2.5"/><circle cx="255" cy="166" r="6" fill="#ef4444"/><line x1="65" y1="45" x2="265" y2="45" stroke="#475569" stroke-width="1.8" stroke-dasharray="5,3"/><line x1="65" y1="45" x2="255" y2="170" stroke="#0f172a" stroke-width="2.2"/><line x1="65" y1="170" x2="255" y2="170" stroke="#0f172a" stroke-width="2"/><g class="angle-hotspot" onclick="checkClickAngle(${qId},'A')"><path class="arc-hit" d="M 65,86 A 40,40 0 0,0 98,67" fill="none" stroke="#7c3aed" stroke-width="3"/><circle class="badge-bg" cx="84" cy="94" r="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text class="badge-txt" x="84" y="98" font-size="12" font-weight="bold" fill="#7c3aed" text-anchor="middle">A</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'B')"><path class="arc-hit" d="M 110,45 A 45,45 0 0,1 102,70" fill="none" stroke="#dc2626" stroke-width="3"/><circle class="badge-bg" cx="126" cy="61" r="12" fill="#fff" stroke="#dc2626" stroke-width="2"/><text class="badge-txt" x="126" y="65" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">B</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'C')"><path class="arc-hit" d="M 210,170 A 45,45 0 0,1 218,146" fill="none" stroke="#059669" stroke-width="3"/><circle class="badge-bg" cx="192" cy="155" r="12" fill="#fff" stroke="#059669" stroke-width="2"/><text class="badge-txt" x="192" y="159" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">C</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'D')"><rect class="arc-hit" x="65" y="154" width="16" height="16" fill="none" stroke="#d97706" stroke-width="2.5"/><circle class="badge-bg" cx="92" cy="154" r="12" fill="#fff" stroke="#d97706" stroke-width="2"/><text class="badge-txt" x="92" y="158" font-size="12" font-weight="bold" fill="#d97706" text-anchor="middle">D</text></g></svg>`, hint:"Look UP from sea level at the buoy.", solution:"Angle C." },
+  { id:34, topic:'elevation', type:'click_angle', challenge:false, title:"Click Diagram 4: Depression to Base of Tree", text:"Click the lettered angle (A, B, C, or D) showing Mary's angle of DEPRESSION to the base of the tree.", correctChoice:'B', wrongReasons:{A:"Angle A goes UP (elevation).",C:"Angle C is at the treetop.",D:"Angle D is at the ground."}, clickSvg:(qId)=>`<svg viewBox="0 0 320 205" width="310"><rect x="0" y="0" width="320" height="180" fill="#f0f9ff" rx="8"/><rect x="0" y="180" width="320" height="25" fill="#bbf7d0"/><circle cx="52" cy="122" r="7" fill="#1e293b"/><line x1="52" y1="129" x2="52" y2="180" stroke="#1e293b" stroke-width="3"/><rect x="240" y="95" width="14" height="85" fill="#78350f"/><circle cx="247" cy="65" r="32" fill="#22c55e" stroke="#15803d" stroke-width="2"/><line x1="52" y1="122" x2="247" y2="122" stroke="#475569" stroke-width="2" stroke-dasharray="5,3"/><line x1="52" y1="122" x2="247" y2="33" stroke="#2563eb" stroke-width="2"/><line x1="52" y1="122" x2="247" y2="180" stroke="#dc2626" stroke-width="2"/><g class="angle-hotspot" onclick="checkClickAngle(${qId},'A')"><path class="arc-hit" d="M 98,122 A 46,46 0 0,0 94,103" fill="none" stroke="#2563eb" stroke-width="3"/><circle class="badge-bg" cx="116" cy="106" r="12" fill="#fff" stroke="#2563eb" stroke-width="2"/><text class="badge-txt" x="116" y="110" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle">A</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'B')"><path class="arc-hit" d="M 98,122 A 46,46 0 0,1 96,135" fill="none" stroke="#dc2626" stroke-width="3"/><circle class="badge-bg" cx="116" cy="138" r="12" fill="#fff" stroke="#dc2626" stroke-width="2"/><text class="badge-txt" x="116" y="142" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle">B</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'C')"><path class="arc-hit" d="M 247,68 A 35,35 0 0,1 215,48" fill="none" stroke="#7c3aed" stroke-width="3"/><circle class="badge-bg" cx="222" cy="70" r="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text class="badge-txt" x="222" y="74" font-size="12" font-weight="bold" fill="#7c3aed" text-anchor="middle">C</text></g><g class="angle-hotspot" onclick="checkClickAngle(${qId},'D')"><path class="arc-hit" d="M 205,180 A 42,42 0 0,1 207,168" fill="none" stroke="#059669" stroke-width="3"/><circle class="badge-bg" cx="188" cy="169" r="12" fill="#fff" stroke="#059669" stroke-width="2"/><text class="badge-txt" x="188" y="173" font-size="12" font-weight="bold" fill="#059669" text-anchor="middle">D</text></g></svg>`, hint:"Starts at Mary's horizontal eye level, goes DOWN.", solution:"Angle B." },
+
+  { id:35, topic:'elevation', challenge:false, title:"Elevation with Observer Height", text:"A girl 1.6 m tall stands 12 m from a tree; angle of elevation to top is 40°. Find total tree height to 1 d.p.", unit:"m", answer:11.7, tol:0.1, hint:"12 tan 40° + 1.6.", solution:"10.069 + 1.6 ≈ 11.7 m." },
+  { id:36, topic:'elevation', challenge:false, title:"Depression from Lighthouse", text:"From top of a 45 m lighthouse, angle of depression to boat is 24°. Horizontal distance to boat (1 d.p.)?", unit:"m", answer:101.1, tol:0.15, svg:`<svg viewBox="0 0 260 150" width="240"><rect x="0" y="0" width="260" height="125" fill="#f0f9ff" rx="8"/><rect x="0" y="125" width="260" height="25" fill="#bae6fd"/><rect x="30" y="32" width="18" height="93" fill="#ef4444" stroke="#991b1b" stroke-width="1.5"/><rect x="30" y="60" width="18" height="25" fill="#fff"/><rect x="32" y="22" width="14" height="10" fill="#fef08a" stroke="#334155" stroke-width="1.2"/><line x1="48" y1="27" x2="225" y2="27" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/><line x1="48" y1="27" x2="215" y2="125" stroke="#1d4ed8" stroke-width="1.8"/><polygon points="202,125 232,125 225,134 209,134" fill="#92400e"/><text x="95" y="42" font-size="11" font-weight="bold" fill="#dc2626">24°</text><text x="8" y="80" font-size="11" font-weight="bold">45 m</text><text x="125" y="141" font-size="11" font-weight="bold">d m</text></svg>`, hint:"45 / tan(24°).", solution:"d = 45 / tan(24°) ≈ 101.1 m." },
+  { id:37, topic:'elevation', challenge:false, title:"Boy Flying a Kite", text:"A boy 1.2 m tall flies a kite 30 m above ground while standing 5 m horizontally from beneath it. Angle of elevation from head to kite (1 d.p.)?", unit:"°", answer:80.1, tol:0.15, hint:"tan⁻¹((30−1.2)/5).", solution:"tan⁻¹(28.8/5) ≈ 80.1°." },
+  { id:38, topic:'elevation', challenge:false, title:"Pole Height from Depression", text:"Angle of depression from top A of pole AB to point C (15 m from base B) is 35°. Find height AB to 1 d.p.", unit:"m", answer:10.5, tol:0.1, hint:"15 × tan(35°).", solution:"AB = 15 × tan(35°) ≈ 10.5 m." },
+  { id:39, topic:'elevation', challenge:false, title:"Wheelchair Ramp Elevation", text:"A ramp rises 2.4 m over a horizontal run of 18 m. Angle of elevation to 1 d.p.?", unit:"°", answer:7.6, tol:0.1, hint:"tan⁻¹(2.4 / 18).", solution:"tan⁻¹(2.4/18) ≈ 7.6°." },
+  { id:40, topic:'elevation', challenge:false, title:"Line-of-Sight Distance", text:"From a 160 m cliff, angle of depression to a boat is 28°. Find the line-of-sight distance to 1 d.p.", unit:"m", answer:340.8, tol:0.2, hint:"160 / sin(28°).", solution:"160 / sin(28°) ≈ 340.8 m." },
+  { id:41, topic:'elevation', challenge:false, title:"Hovering Drone Elevation", text:"Drone hovers 85 m above ground; student's eyes (1.5 m high) are 50 m horizontally away. Angle of elevation to 1 d.p.?", unit:"°", answer:59.1, tol:0.15, hint:"tan⁻¹((85−1.5)/50).", solution:"tan⁻¹(83.5/50) ≈ 59.1°." },
+  { id:42, topic:'elevation', challenge:false, title:"Flagpole Shadow", text:"A flagpole casts a 14 m shadow when the sun's angle of elevation is 52°. Height to 1 d.p.?", unit:"m", answer:17.9, tol:0.15, hint:"14 × tan(52°).", solution:"14 × tan(52°) ≈ 17.9 m." },
+  { id:43, topic:'elevation', challenge:true, title:"Challenge 7: Building & Skyscraper", text:"Buildings are 15 m apart. From building top, elevation to skyscraper top is 65° and depression to its base is 25°. Skyscraper height to 1 d.p.?", unit:"m", answer:39.2, tol:0.15, hint:"15 tan 65° + 15 tan 25°.", solution:"32.168 + 6.995 ≈ 39.2 m." },
+  { id:44, topic:'elevation', challenge:true, title:"Challenge 8: Moving Boat", text:"From a 60 m cliff, a boat at depression 20° sails directly toward the cliff until depression is 35°. Distance sailed to 1 d.p.?", unit:"m", answer:79.2, tol:0.15, hint:"60/tan(20°) − 60/tan(35°).", solution:"164.849 − 85.689 ≈ 79.2 m." },
+  { id:45, topic:'elevation', challenge:true, title:"Challenge 9: Two Poles", text:"Two poles stand 24 m apart. Pole 1 is 10 m tall. From top of Pole 1, elevation to top of Pole 2 is 32°. Height of Pole 2 to 1 d.p.?", unit:"m", answer:25.0, tol:0.15, hint:"10 + 24 tan 32°.", solution:"10 + 14.997 ≈ 25.0 m." },
+
+  { id:46, topic:'bearings', type:'draw_bearing', challenge:false, title:"Draw Bearing 1: Single Leg (NE)", text:"Draw point B from A on a bearing of 065° at distance 12 km.", legs:[{fromShort:'A',toShort:'B',bearing:65,distance:12,unit:'km'}], hint:"065° is in 045°–090°.", solution:"Draw into 045°–090° octant and label 12 km." },
+  { id:47, topic:'bearings', type:'draw_bearing', challenge:false, title:"Draw Bearing 2: Single Leg (SW)", text:"Draw point Q from P on a bearing of 215° at distance 350 m.", legs:[{fromShort:'P',toShort:'Q',bearing:215,distance:350,unit:'m'}], hint:"215° is in 180°–225°.", solution:"Draw into 180°–225° octant and label 350 m." },
+  { id:48, topic:'bearings', type:'draw_bearing', challenge:false, title:"Draw Bearing 3: Right-Angled 2-Leg (Longer → Shorter)", text:"Draw A→B on bearing 125° for 15 km, then B→C on bearing 035° for 6 km (make AB longer than BC!).", legs:[{fromShort:'A',toShort:'B',bearing:125,distance:15,unit:'km'},{fromShort:'B',toShort:'C',bearing:35,distance:6,unit:'km'}], hint:"AB is SE (090°–135°), BC is NE (000°–045°).", solution:"AB (15 km) longer than BC (6 km), meeting at 90°." },
+  { id:49, topic:'bearings', type:'draw_bearing', challenge:false, title:"Draw Bearing 4: Right-Angled 2-Leg (Shorter → Longer)", text:"Draw P→Q on bearing 040° for 5 km, then Q→R on bearing 310° for 12 km (make PQ shorter than QR!).", legs:[{fromShort:'P',toShort:'Q',bearing:40,distance:5,unit:'km'},{fromShort:'Q',toShort:'R',bearing:310,distance:12,unit:'km'}], hint:"PQ is 000°–045°, QR is 270°–315°.", solution:"PQ (5 km) shorter than QR (12 km), meeting at 90°." },
+  { id:50, topic:'bearings', challenge:false, title:"Back-Bearing (SE to NW)", text:"Bearing of B from A is 118°. Find bearing of A from B.", unit:"°", answer:298, tol:0.1, hint:"118° + 180°.", solution:"360° − (180° − 118°) = 298°." },
+  { id:51, topic:'bearings', challenge:false, title:"Back-Bearing (SW to NE)", text:"Bearing of Q from P is 245°. Find bearing of P from Q.", unit:"°", answer:65, tol:0.1, hint:"245° − 180°.", solution:"245° − 180° = 065°." },
+  { id:52, topic:'bearings', challenge:false, title:"Back-Bearing (NE to SW)", text:"Bearing of Y from X is 038°. Find bearing of X from Y.", unit:"°", answer:218, tol:0.1, hint:"38° + 180°.", solution:"038° + 180° = 218°." },
+  { id:53, topic:'bearings', challenge:false, title:"Cardinal Right-Angled Bearing", text:"Hiker walks 6 km North (P→Q), then 8 km East (Q→R). Bearing of R from P to nearest degree?", unit:"°", answer:53, tol:0.6, hint:"tan⁻¹(8 / 6).", solution:"tan⁻¹(8/6) = 53.13° ≈ 053°." },
+  { id:54, topic:'bearings', challenge:false, title:"Two-Leg Right-Angled Boat Course", text:"Boat sails 2 km South (A→B), 3 km East (B→C), then on bearing 035° until due East of A (at D). Distance CD to 2 d.p.?", unit:"km", answer:2.44, tol:0.03, hint:"cos 35° = 2 / CD.", solution:"CD = 2 / cos(35°) ≈ 2.44 km." },
+  { id:55, topic:'bearings', challenge:false, title:"East then South Displacement", text:"Ship sails 12 km on 090° (X→Y), then 5 km on 180° (Y→Z). Distance XZ?", unit:"km", answer:13, tol:0.05, hint:"√(12² + 5²).", solution:"√(144 + 25) = 13 km." },
+  { id:56, topic:'bearings', challenge:false, title:"West then North Distance", text:"Plane flies 9 km West (270°) from A to B, then 12 km North (000°) to C. Distance AC?", unit:"km", answer:15, tol:0.05, hint:"√(9² + 12²).", solution:"AC = 15 km." },
+  { id:57, topic:'bearings', challenge:false, title:"West then North Bearing", text:"Using the same flight (9 km West A→B, then 12 km North B→C), find bearing of C from A to 1 d.p.", unit:"°", answer:323.1, tol:0.15, hint:"270° + tan⁻¹(12/9).", solution:"270° + 53.13° = 323.1°." },
+  { id:58, topic:'bearings', challenge:true, title:"Challenge 10: Right-Angled Survey", text:"From P, bearing of T is 060°. From Q (200 m due East of P), bearing of T is 330°. Find PT to 1 d.p.", unit:"m", answer:173.2, tol:0.15, hint:"∠TPQ = 30°, ∠TQP = 60° ⇒ ∠PTQ = 90°.", solution:"PT = 200 × cos(30°) ≈ 173.2 m." },
+  { id:59, topic:'bearings', challenge:true, title:"Challenge 11: Course 040° then 130°", text:"Boat leaves H on 040° for 18 km to K, then turns to 130° for 24 km to L. Bearing of L from H to 1 d.p.?", unit:"°", answer:93.1, tol:0.15, hint:"∠HKL = 90°; add tan⁻¹(24/18) to 040°.", solution:"040° + 53.13° = 093.1°." },
+  { id:60, topic:'bearings', challenge:true, title:"Challenge 12: Multi-Leg Back-Bearing", text:"Plane flies 125° for 12 km (A→B), then 035° for 5 km (B→C). Bearing of A from C to 1 d.p.?", unit:"°", answer:282.4, tol:0.2, hint:"∠ABC = 90°; 215° + tan⁻¹(12/5).", solution:"215° + 67.38° = 282.4°." }
+];
+
+const TOPIC_META = [
+  { key: 'pythagoras', label: 'Pythagoras’ Theorem' },
+  { key: 'trig', label: 'Trigonometric Ratios' },
+  { key: 'elevation', label: 'Elevation & Depression' },
+  { key: 'bearings', label: 'Bearings (Right Δ)' }
+];
+let currentFilter = 'all';
+const solvedSet = new Set();
+
+function updateAllTopicProgressBars() {
+  document.querySelectorAll('.section-progress-widget').forEach(el => {
+    const topic = el.dataset.topicProg, meta = TOPIC_META.find(t => t.key === topic);
+    const total = QUESTIONS.filter(q => q.topic === topic).length, done = QUESTIONS.filter(q => q.topic === topic && solvedSet.has(q.id)).length;
+    const pct = Math.round((done / total) * 100);
+    el.innerHTML = `<div class="sec-prog-top"><span>${meta.label}</span><span>${done}/${total} (${pct}%)</span></div><div class="sec-prog-track"><div class="sec-prog-fill" style="width:${pct}%"></div></div>`;
+  });
+  const grid = document.getElementById('qb-topic-progress-grid');
+  if (grid) grid.innerHTML = TOPIC_META.map(meta => {
+    const total = QUESTIONS.filter(q => q.topic === meta.key).length, done = QUESTIONS.filter(q => q.topic === meta.key && solvedSet.has(q.id)).length, pct = Math.round((done / total) * 100);
+    return `<div class="topic-prog-card"><div class="sec-prog-top"><span>${meta.label}</span><span>${done}/${total}</span></div><div class="sec-prog-track"><div class="sec-prog-fill" style="width:${pct}%"></div></div></div>`;
+  }).join('');
+  document.getElementById('score-banner').textContent = `Total Score: ${solvedSet.size} / ${QUESTIONS.length}`;
+}
+
+function renderQuestionBank() {
+  const container = document.getElementById('question-bank-container');
+  const filtered = QUESTIONS.filter(q => currentFilter === 'all' ? true : (currentFilter === 'challenge' ? q.challenge : q.topic === currentFilter));
+  container.innerHTML = filtered.map(q => {
+    const typeTag = q.type === 'click_angle' ? '<span class="q-badge interactive-type">👆 Click Diagram</span>' : (q.type === 'draw_bearing' ? '<span class="q-badge interactive-type">✏️ Draw Bearing</span>' : '');
+    let bodyHTML = '';
+    if (q.type === 'click_angle') {
+      bodyHTML = `<div class="q-layout"><div><p style="margin:0;">${q.text}</p><p style="font-size:0.84rem;color:var(--primary);font-weight:600;margin-top:0.5rem;">👉 Tap Angle A, B, C, or D in the diagram!</p><div class="btn-row"><button class="btn secondary" onclick="toggleHint(${q.id})">💡 Hint</button><button class="btn secondary" onclick="toggleSolution(${q.id})">📖 Solution</button></div><div class="feedback-msg" id="fb-${q.id}"></div></div><div class="diagram-wrap">${q.clickSvg(q.id)}</div></div>`;
+    } else if (q.type === 'draw_bearing') {
+      bodyHTML = `<p style="margin:0;">${q.text}</p><div id="q-draw-mount-${q.id}"></div><div class="btn-row" style="margin-top:0.4rem;"><button class="btn secondary" onclick="toggleHint(${q.id})">💡 Hint</button><button class="btn secondary" onclick="toggleSolution(${q.id})">📖 Solution</button></div>`;
+    } else {
+      bodyHTML = `<div class="q-layout ${q.svg ? '' : 'no-diag'}"><div><p style="margin:0;">${q.text}</p><div class="answer-row"><input type="text" inputmode="decimal" class="answer-input" id="ans-${q.id}" placeholder="Enter answer" onkeydown="if(event.key==='Enter') checkQuestion(${q.id});" /><span style="font-weight:700;">${q.unit}</span><button class="btn" onclick="checkQuestion(${q.id})">Check Answer</button><button class="btn secondary" onclick="toggleHint(${q.id})">💡 Hint</button><button class="btn secondary" onclick="toggleSolution(${q.id})">📖 Solution</button></div><div class="feedback-msg" id="fb-${q.id}"></div></div>${q.svg ? `<div class="diagram-wrap">${q.svg}</div>` : ''}</div>`;
+    }
+    return `<div class="q-card ${q.challenge ? 'challenge-card' : ''}" id="qcard-${q.id}"><div class="q-meta"><span class="q-badge">Q${q.id}</span><span class="q-badge">${q.topic.toUpperCase()}</span>${typeTag}${q.challenge ? '<span class="q-badge challenge">🏆 Challenge</span>' : ''}${solvedSet.has(q.id) ? '<span class="q-badge" style="background:#10b981;color:#fff;">✓ Solved</span>' : ''}</div><h4 style="margin:0 0 0.45rem;">${q.title}</h4>${bodyHTML}<div class="solution-drawer" id="hint-${q.id}"><strong>Hint:</strong> ${q.hint}</div><div class="solution-drawer" id="sol-${q.id}"><strong>Worked Solution:</strong><br/>${q.solution}</div></div>`;
+  }).join('');
+
+  filtered.filter(q => q.type === 'draw_bearing').forEach(q => {
+    const mount = document.getElementById(`q-draw-mount-${q.id}`);
+    if (mount) createBearingStudio(mount, { uid: 'q' + q.id, legs: q.legs, showNewBtn: false }, () => { solvedSet.add(q.id); updateAllTopicProgressBars(); });
+  });
+}
+
+function filterQuestions(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('#qb-filter-bar button.btn').forEach(b => b.className = 'btn secondary');
+  if (btn) btn.className = 'btn active-tab';
+  renderQuestionBank();
+}
+function checkClickAngle(id, choice) {
+  unlockAudioContext();
+  const q = QUESTIONS.find(x => x.id === id), fb = document.getElementById('fb-' + id);
+  if (choice === q.correctChoice) {
+    fb.className = 'feedback-msg ok'; fb.textContent = `✓ Correct! Angle ${choice} is spot-on.`;
+    solvedSet.add(id); updateAllTopicProgressBars(); playDing(); triggerCelebration();
+  } else {
+    fb.className = 'feedback-msg bad'; fb.textContent = `✗ Not Angle ${choice}. ${q.wrongReasons[choice] || ''}`; playEhh();
+  }
+}
+function checkQuestion(id) {
+  unlockAudioContext();
+  const q = QUESTIONS.find(x => x.id === id), input = document.getElementById('ans-' + id), fb = document.getElementById('fb-' + id);
+  const val = parseFloat(input.value.trim().replace(/°/g, ''));
+  if (isNaN(val)) { fb.className = 'feedback-msg bad'; fb.textContent = 'Please type a numeric answer first.'; playEhh(); return; }
+  if (Math.abs(val - q.answer) <= q.tol) {
+    const disp = q.topic === 'bearings' && q.answer < 100 ? String(q.answer).padStart(q.answer % 1 === 0 ? 3 : 5, '0') : q.answer;
+    fb.className = 'feedback-msg ok'; fb.textContent = `✓ Correct! (${disp}${q.unit ? ' ' + q.unit : ''})`;
+    solvedSet.add(id); updateAllTopicProgressBars(); playDing(); triggerCelebration();
+  } else {
+    fb.className = 'feedback-msg bad'; fb.textContent = '✗ Not quite. Check rounding, DEG mode, or open the Hint!'; playEhh();
+  }
+}
+function toggleHint(id) { document.getElementById('hint-' + id).classList.toggle('open'); }
+function toggleSolution(id) { document.getElementById('sol-' + id).classList.toggle('open'); }
+
+window.addEventListener('DOMContentLoaded', () => {
+  updateOnlineStatusUI();
+  renderMasteryChecklist();
+  drawPythagLab();
+  drawTrigLab();
+  renderCalculatorSim();
+  renderGuide();
+  setAngleLabMode('point');
+  setBearingMode('single');
+  renderQuestionBank();
+  updateAllTopicProgressBars();
+});
+window.addEventListener('resize', () => {
+  drawPythagLab(); drawTrigLab(); drawAngleLab(); drawBearingLab(); redrawAllActiveBearingStudios();
+});
+</script>
+</body>
+</html>
